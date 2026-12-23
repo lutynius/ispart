@@ -4,4 +4,4 @@ out/
 *.class
 *.jar
 *.deb
-ispart/
+/ispart/

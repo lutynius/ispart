@@ -1,0 +1,162 @@
+package io.github.lutynius.ispart.universal;
+
+import io.github.lutynius.ispart.mnozina.MnozinaOperations;
+import io.github.lutynius.ispart.seznam.SeznamOperations;
+import io.github.lutynius.ispart.storage.Texts;
+
+public class Main
+{
+    static void main(String[] args){
+
+        if (getArg(args, 0).equals("new")){
+            if (getArg(args, 1).equals("seznam")){
+                newSeznam(args);
+            }
+            else if (getArg(args, 1).equals("mnozina")){
+                newMnozina(args);
+            }
+        }
+        else if (getArg(args, 0).equals("getlist")){
+            String name = getArg(args, 1);
+            SeznamOperations.printArrayList(name);
+        }
+        else if (getArg(args, 0).equals("getset")){
+            String name = getArg(args, 1);
+            MnozinaOperations.printHashSet(name);
+        }
+        else if (getArg(args, 0).equals("add")){
+            add(args);
+        }
+        else if (getArg(args, 0).equals("get")){
+            String ordinal = getArg(args, 1);
+            String name = getArg(args, 2);
+            SeznamOperations.printElement(name, ordinal);
+        }
+        else if (getArg(args, 0).equals("pars")){
+            String name = getArg(args, 1);
+            if (name.endsWith(".seznam")){
+                SeznamOperations.printFileParameters(name.substring(0, name.length() - 7));
+            }
+            else if (name.endsWith(".mnozina")){
+                MnozinaOperations.printFileParameters(name.substring(0, name.length() - 8));
+            }
+            else {
+                System.out.println(Texts.WRONG_FILETYPE_ERROR_MESSAGE);
+            }
+        }
+        else {
+            String name = getArg(args, 0);
+            if (getArg(args, 1).equals("contains")){
+                String element = getArg(args, 2);
+                if (name.endsWith(".seznam")){
+
+                }
+            }
+        }
+    }
+
+    static void newSeznam(String[] args) {
+        if (getArg(args, 2).equals("--title")){
+            String title = getArg(args, 3);
+            String name = getArg(args, 4);
+            SeznamOperations.buildFile(name, title);
+        }
+        else {
+            String name = getArg(args, 2);
+            if (getArg(args, 3).equals("--title")){
+                String title = getArg(args, 4);
+                SeznamOperations.buildFile(name, title);
+            }
+            SeznamOperations.buildFile(name, name);
+        }
+    }
+
+    static void newMnozina(String[] args){
+        if (getArg(args, 2).equals("--title")){
+            String title = getArg(args, 3);
+            if (getArg(args, 4).equals("s")){
+                String elementsPerRow = getArg(args, 5);
+                String name = getArg(args, 6);
+                MnozinaOperations.buildFile(name, title, getArg(args, 4), elementsPerRow);
+            }
+            else if (getArg(args, 4).equals("d")){
+                String elementsPerRow = getArg(args, 5);
+                String name = getArg(args, 6);
+                // 5,6, that's how it is!
+                // came up with that myself yoooo!
+                MnozinaOperations.buildFile(name, title, getArg(args, 4), elementsPerRow);
+            }
+        }
+        else if (getArg(args, 2).equals("s")){
+            if (getArg(args, 3).equals("--title")){
+                String title = getArg(args, 4);
+                String elementsPerRow = getArg(args, 5);
+                String name = getArg(args, 6);
+                MnozinaOperations.buildFile(name, title, getArg(args, 2), elementsPerRow);
+            }
+            else {
+                String elementsPerRow = getArg(args, 3);
+                if (getArg(args, 4).equals("--title")){
+                    String title = getArg(args, 5);
+                    String name = getArg(args, 6);
+                    MnozinaOperations.buildFile(name, title, getArg(args, 2), elementsPerRow);
+                }
+                else {
+                    String name = getArg(args, 4);
+                    if (getArg(args, 5).equals("--title")){
+                        String title = getArg(args, 6);
+                        MnozinaOperations.buildFile(name, title, getArg(args, 2), elementsPerRow);
+                    }
+                    MnozinaOperations.buildFile(name, name, getArg(args, 2), elementsPerRow);
+                }
+            }
+        }
+        else if (getArg(args, 2).equals("d")){
+            if (getArg(args, 3).equals("--title")){
+                String title = getArg(args, 4);
+                String elementsPerRow = getArg(args, 5);
+                String name = getArg(args, 6);
+                MnozinaOperations.buildFile(name, title, getArg(args, 2), elementsPerRow);
+            }
+            else {
+                String elementsPerRow = getArg(args, 3);
+                if (getArg(args, 4).equals("--title")){
+                    String title = getArg(args, 5);
+                    String name = getArg(args, 6);
+                    MnozinaOperations.buildFile(name, title, getArg(args, 2), elementsPerRow);
+                }
+                else {
+                    String name = getArg(args, 4);
+                    if (getArg(args, 5).equals("--title")){
+                        String title = getArg(args, 6);
+                        MnozinaOperations.buildFile(name, title, getArg(args, 2), elementsPerRow);
+                    }
+                    MnozinaOperations.buildFile(name, name, getArg(args, 2), elementsPerRow);
+                }
+            }
+        }
+    }
+
+    static void add(String[] args){
+        String element = getArg(args, 1);
+        if (getArg(args, 2).equals("to")){
+            String nameWithSuffix = getArg(args, 3);
+            if (nameWithSuffix.endsWith(".seznam")){
+                SeznamOperations.addElement(nameWithSuffix.substring(0, nameWithSuffix.length() - 7), element);
+            }
+            else if (nameWithSuffix.endsWith(".mnozina")){
+                MnozinaOperations.addElement(nameWithSuffix.substring(0, nameWithSuffix.length() - 8), element);
+            }
+        }
+        else {
+            System.out.println(Texts.INCOMPLETE_COMMAND_ADD_ELEMENT_MESSAGE);
+        }
+    }
+
+    private static String getArg(String[] args, int index) {
+        if (args == null || index < 0 || index >= args.length) {
+            return "";
+        }
+        return args[index];
+    }
+}

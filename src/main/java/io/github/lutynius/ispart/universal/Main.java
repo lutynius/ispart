@@ -7,8 +7,8 @@ import io.github.lutynius.ispart.storage.Texts;
 public class Main
 {
     static void main(String[] args){
-        System.out.println("die");
-        if (getArg(args, 0).equals("--help")){
+
+        if (getArg(args, 0).equals("--help") || getArg(args, 0).equals("-h") || getArg(args, 0).equals("help")){
             System.out.println(Texts.HELP);
         }
         else if (getArg(args, 0).equals("new")){

@@ -82,6 +82,10 @@ public class Main
             String name = getArg(args, 1);
             MnozinaOperations.printCaseType(name);
         }
+        else if (getArg(args, 0).equals("elements-per-row")){
+            String name = getArg(args, 1);
+            MnozinaOperations.printElementsPerRow(name);
+        }
         else {
             String name = getArg(args, 0);
             if (getArg(args, 1).equals("contains")){

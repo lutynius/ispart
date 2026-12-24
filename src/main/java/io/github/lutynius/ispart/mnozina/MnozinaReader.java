@@ -43,7 +43,7 @@ public class MnozinaReader
         }
 
         if (!(lines.get(4).equals(">>"))) {
-            throw new IOException("Missing a valid separator. Must be '>>'.");
+            throw new IllegalStateException("Missing a valid separator. Must be '>>'.");
         }
     }
 

@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.util.HashSet;
 import java.util.List;
 
 public class MnozinaWriter
@@ -39,34 +40,33 @@ public class MnozinaWriter
         Files.writeString(Path.of(path + ".mnozina"), "◯ ELEMENTS-PER-ROW=" + amount + "\n", StandardOpenOption.APPEND);
     }
 
-    public static void writeElement(String path, String element) throws IOException {
-        CaseType caseType = MnozinaReader.getCaseType(path);
+    public static void writeElement(String name, String element) throws IOException {
+        Path path = Path.of(name + ".mnozina");
 
-        if (caseType == CaseType.CASENSITIVE) {
-            if (MnozinaReader.getHashSet(path).contains(element)){
-                throw new IllegalArgumentException("This way niggers (sensitive)");
+        HashSet<String> set = MnozinaReader.getHashSet(name);
+        CaseType type = MnozinaReader.getCaseType(name);
+        int elementsPerRow = MnozinaReader.getElementsPerRow(name);
+
+        if (type == CaseType.CASENSITIVE){
+            if (set.contains(element)) {
+                throw new IllegalArgumentException("Duplicate element: " + element);
             }
         }
-        else if (caseType == CaseType.CASEDIFF) {
-            if (MnozinaReader.getHashSet(path).contains(element.toLowerCase())){
-                throw new IllegalArgumentException("This way niggers (díndifferent)");
+        if (type == CaseType.CASEDIFF){
+            element = element.toLowerCase();
+            if (set.contains(element)){
+                throw new IllegalArgumentException("Duplicate element: " + element);
             }
         }
-        List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
-        String lastLine = lines.getLast();
-        String[] amountOfElementsInLastLine = lastLine.split(";");
-        if (lines.size() < 6){
-            if (caseType == CaseType.CASEDIFF) {element = element.toLowerCase();}
-            Files.writeString(Path.of(path + ".mnozina"), element, StandardOpenOption.APPEND);
-        }
-        else if (amountOfElementsInLastLine.length < MnozinaReader.getElementsPerRow(path)){
-            if (caseType == CaseType.CASEDIFF) {element = element.toLowerCase();}
-            lines.set(lines.size() - 1, lastLine + ";" + element);
-            Files.write(Path.of(path + ".mnozina"), lines);
+
+        List<String> lines = Files.readAllLines(path);
+        String[] elementsInLastRow = lines.getLast().split(";");
+
+        if (elementsInLastRow.length < elementsPerRow){
+            Files.writeString(path, element + ";", StandardOpenOption.APPEND);
         }
         else {
-            if (caseType == CaseType.CASEDIFF) {element = element.toLowerCase();}
-            Files.writeString(Path.of(path + ".mnozina"), element, StandardOpenOption.APPEND);
+            Files.writeString(path, "\n" + element + ";", StandardOpenOption.APPEND);
         }
     }
 }

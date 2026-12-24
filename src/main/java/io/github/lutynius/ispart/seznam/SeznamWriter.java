@@ -22,6 +22,6 @@ public class SeznamWriter
     }
 
     public static void writeElement(String path, String element) throws IOException {
-        Files.writeString(Path.of(path + ".seznam"), (SeznamReader.getElementAmount(path) + 1) + ". " + element + "\n", StandardOpenOption.APPEND);
+        Files.writeString(Path.of(path + ".seznam"), (SeznamReader.getSize(path) + 1) + ". " + element + "\n", StandardOpenOption.APPEND);
     }
 }

@@ -7,7 +7,7 @@ import io.github.lutynius.ispart.storage.Texts;
 public class Main
 {
     static void main(String[] args){
-
+        System.out.println("die");
         if (getArg(args, 0).equals("new")){
             if (getArg(args, 1).equals("seznam")){
                 newSeznam(args);
@@ -28,9 +28,19 @@ public class Main
             add(args);
         }
         else if (getArg(args, 0).equals("get")){
-            String ordinal = getArg(args, 1);
-            String name = getArg(args, 2);
-            SeznamOperations.printElement(name, ordinal);
+            if (getArg(args, 1).equals("first")){
+                String name = getArg(args, 2);
+                SeznamOperations.printFirstElement(name);
+            }
+            else if (getArg(args, 1).equals("last")){
+                String name = getArg(args, 2);
+                SeznamOperations.printLastElement(name);
+            }
+            else {
+                String ordinal = getArg(args, 1);
+                String name = getArg(args, 2);
+                SeznamOperations.printElement(name, ordinal);
+            }
         }
         else if (getArg(args, 0).equals("pars")){
             String name = getArg(args, 1);
@@ -43,6 +53,34 @@ public class Main
             else {
                 System.out.println(Texts.WRONG_FILETYPE_ERROR_MESSAGE);
             }
+        }
+        else if (getArg(args, 0).equals("size")){
+            String name = getArg(args, 1);
+            if (name.endsWith(".seznam")){
+                SeznamOperations.printSize(name);
+            }
+            else if (name.endsWith(".mnozina")){
+                MnozinaOperations.printSize(name);
+            }
+            else {
+                System.out.println(Texts.WRONG_FILETYPE_ERROR_MESSAGE);
+            }
+        }
+        else if (getArg(args, 0).equals("title")){
+            String name = getArg(args, 1);
+            if (name.endsWith(".seznam")){
+                SeznamOperations.printTitle(name);
+            }
+            else if (name.endsWith(".mnozina")){
+                MnozinaOperations.printTitle(name);
+            }
+            else {
+                System.out.println(Texts.WRONG_FILETYPE_ERROR_MESSAGE);
+            }
+        }
+        else if (getArg(args, 0).equals("casetype")){
+            String name = getArg(args, 1);
+            MnozinaOperations.printCaseType(name);
         }
         else {
             String name = getArg(args, 0);
@@ -142,10 +180,10 @@ public class Main
         if (getArg(args, 2).equals("to")){
             String nameWithSuffix = getArg(args, 3);
             if (nameWithSuffix.endsWith(".seznam")){
-                SeznamOperations.addElement(nameWithSuffix.substring(0, nameWithSuffix.length() - 7), element);
+                SeznamOperations.addElement(nameWithSuffix, element);
             }
             else if (nameWithSuffix.endsWith(".mnozina")){
-                MnozinaOperations.addElement(nameWithSuffix.substring(0, nameWithSuffix.length() - 8), element);
+                MnozinaOperations.addElement(nameWithSuffix, element);
             }
         }
         else {

@@ -8,7 +8,6 @@ import java.io.IOException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.NoSuchFileException;
 import java.util.List;
-import java.util.Scanner;
 
 public class MnozinaOperations
 {
@@ -52,60 +51,75 @@ public class MnozinaOperations
             System.out.println("Elements per row: " + parameters.get(3));
             System.out.println("Amount of elements: " + parameters.get(4));
         }
+        catch (IllegalStateException ise){
+            System.out.println("Error: " + ise.getMessage());
+        }
         catch (NoSuchFileException nsfe){
-            System.out.println(Texts.noSuchFileMessage(name));;
+            System.out.println(Texts.noSuchFileMessage(name + ".mnozina"));
         }
         catch (IOException ioe){
             System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
         }
     }
 
-    public static void readFileTitle() throws IOException {
-        Scanner phoney = new Scanner(System.in);
-
-        System.out.println("Getting the .mnozina file title:");
-        System.out.println("Name of the file:");
-        String filePath = phoney.nextLine();
-        MnozinaReader.checkIfValidFile(filePath);
-        String title = MnozinaReader.getTitle(filePath);
-
-        System.out.println(Texts.BUNCH_OF_DASHES);
-        System.out.println("Title: " + title);
-        System.out.println(Texts.BUNCH_OF_DASHES);
+    public static void printTitle(String name){
+        String path = name.substring(0, name.length() - 8);
+        try {
+            MnozinaReader.checkIfValidFile(path);
+            System.out.println(MnozinaReader.getTitle(path));
+        }
+        catch (IllegalStateException ise){
+            System.out.println("Error: " + ise.getMessage());
+        }
+        catch (NoSuchFileException nsfe){
+            System.out.println(Texts.noSuchFileMessage(name));
+        }
+        catch (IOException ioe){
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
+        }
     }
 
-    public static void readFileCaseType() throws IOException {
-        Scanner phoney = new Scanner(System.in);
-
-        System.out.println("Getting the .mnozina file case type:");
-        System.out.println("Name of the file:");
-        String filePath = phoney.nextLine();
-        MnozinaReader.checkIfValidFile(filePath);
-        String caseType = String.valueOf(MnozinaReader.getCaseType(filePath));
-
-        System.out.println(Texts.BUNCH_OF_DASHES);
-        System.out.println("Case type: " + caseType);
-        System.out.println(Texts.BUNCH_OF_DASHES);
+    public static void printCaseType(String name){
+        try {
+            MnozinaReader.checkIfValidFile(name);
+            System.out.println(MnozinaReader.getCaseType(name));
+        }
+        catch (IllegalStateException ise){
+            System.out.println("Error: " + ise.getMessage());
+        }
+        catch (NoSuchFileException nsfe){
+            System.out.println(Texts.noSuchFileMessage(name));
+        }
+        catch (IOException ioe){
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
+        }
     }
 
-    public static void readFileElementsPerRow() throws IOException {
-        Scanner phoney = new Scanner(System.in);
-
-        System.out.println("Getting the .mnozina file elements-per-row:");
-        System.out.println("Name of the file:");
-        String filePath = phoney.nextLine();
-        MnozinaReader.checkIfValidFile(filePath);
-        String elementsPerRow = String.valueOf(MnozinaReader.getElementsPerRow(filePath));
-
-        System.out.println(Texts.BUNCH_OF_DASHES);
-        System.out.println("Elements per row: " + elementsPerRow);
-        System.out.println(Texts.BUNCH_OF_DASHES);
+    public static void printSize(String name){
+        String path = name.substring(0, name.length() - 8);
+        try {
+            MnozinaReader.checkIfValidFile(path);
+            System.out.println(MnozinaReader.getSize(path));
+        }
+        catch (IllegalStateException | IllegalArgumentException ise){
+            System.out.println("Error: " + ise.getMessage());
+        }
+        catch (NoSuchFileException nsfe){
+            System.out.println(Texts.noSuchFileMessage(name));
+        }
+        catch (IOException ioe){
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
+        }
     }
 
     public static void addElement(String name, String element){
+        name = name.substring(0, name.length() - 8);
         try {
             MnozinaReader.checkIfValidFile(name);
             MnozinaWriter.writeElement(name, element);
+        }
+        catch (IllegalArgumentException | IllegalStateException nfe){
+            System.out.println("Error: " + nfe.getMessage());
         }
         catch (NoSuchFileException nsfe){
             System.out.println(Texts.noSuchFileMessage(name));;
@@ -117,19 +131,5 @@ public class MnozinaOperations
 
     public static void printHashSet(String name){
         System.out.println(MnozinaReader.getHashSet(name));
-    }
-
-    public static void getElementAmount() throws IOException {
-        Scanner phoney = new Scanner(System.in);
-
-        System.out.println("Getting the element amount of a .mnozina file:");
-        System.out.println("Name of the file:");
-        String filePath = phoney.nextLine();
-        MnozinaReader.checkIfValidFile(filePath);
-        String elementAmount = String.valueOf(MnozinaReader.getElementAmount(filePath));
-
-        System.out.println(Texts.BUNCH_OF_DASHES);
-        System.out.println("Element amount: " + elementAmount);
-        System.out.println(Texts.BUNCH_OF_DASHES);
     }
 }

@@ -29,7 +29,7 @@ public class SeznamReader {
         List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
 
         String title = lines.get(1).substring(2);
-        int elementAmount = getElementAmount(path);
+        int elementAmount = getSize(path);
         return new ArrayList<>(List.of(path + ".seznam", title, String.valueOf(elementAmount)));
     }
 
@@ -41,7 +41,7 @@ public class SeznamReader {
         return title;
     }
 
-    public static int getElementAmount(String path) throws IOException {
+    public static int getSize(String path) throws IOException {
         checkIfValidFile(path);
 
         List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
@@ -53,24 +53,36 @@ public class SeznamReader {
         checkIfValidFile(path);
 
         List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
-        String lastElement = lines.getLast().substring(3);
-        return lastElement;
+
+        String line = lines.getLast();
+        int dot = line.indexOf(". ");
+        String element = line.substring(dot + 2);
+        return element;
     }
 
     public static String getFirstElement(String path) throws IOException {
         checkIfValidFile(path);
 
         List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
-        String firstElement = lines.get(3).substring(3);
-        return firstElement;
+        String line = lines.get(3);
+        int dot = line.indexOf(". ");
+        String element = line.substring(dot + 2);
+        return element;
     }
 
     public static String getElement(String path, int ordinal) throws IOException {
         checkIfValidFile(path);
 
-        if (ordinal < 1) {throw new IllegalArgumentException("Elements aren't ordered in the negatives or zero index.");}
+        if (ordinal < 1){
+            throw new IllegalArgumentException("Ordinal must be an integer above 0.");
+        }
+        else if (ordinal > getSize(path)){
+            throw new IllegalArgumentException("Ordinal cannot exceed the amount of elements.");
+        }
         List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
-        String element = lines.get(ordinal + 2).substring(3);
+        String line = lines.get(ordinal + 2);
+        int dot = line.indexOf(". ");
+        String element = line.substring(dot + 2);
         return element;
     }
 
@@ -81,13 +93,16 @@ public class SeznamReader {
             List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
             ArrayList<String> elements = new ArrayList<>();
             for (int row = 3; row < lines.size(); row++){
-                String element = lines.get(row).substring(3);
+                String line = lines.get(row);
+                int dot = line.indexOf(". ");
+                String element = line.substring(dot + 2);
                 elements.add(element);
+                //.strip();
             }
             return elements;
         }
         catch (IOException ioe) {
-            System.out.println("ERROR: " + ioe.getMessage());
+            System.out.println("Error: " + ioe.getMessage());
         }
         return null;
     }

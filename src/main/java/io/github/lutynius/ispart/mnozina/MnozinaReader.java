@@ -14,28 +14,36 @@ public class MnozinaReader
     public static void checkIfValidFile(String path) throws IOException {
         List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
         if (lines.size() < 5){
-            throw new IOException("File parameters are invalid. There must be at least 3 rows of content for every .seznam file.");
+            throw new IllegalStateException("Invalid file state. Missing either header, title, type, elements-per-row, or a separator.");
         }
         if (!(lines.get(0).equals("@ MNOZINA"))) {
-            throw new IOException("Header is invalid. Header has to be on row 1 and it must be '@ MNOZINA'.");
+            throw new IllegalStateException("Missing a valid header. Must be '@ SEZNAM'.");
         }
         if (!(lines.get(1).startsWith("# "))) {
-            throw new IOException("Title is invalid. Title has to be on row 2 and it must start with '# '.");
+            throw new IllegalStateException("Missing a valid title. Must start with '# '.");
         }
         if (!(lines.get(2).equals("⬤ CASENSITIVE") || lines.get(2).equals("⬤ CASEDIFF"))){
-            throw new IOException("Case type is invalid. Case type has to be on row 3 and it must either be '⬤ CASENSITIVE' for case-sensitive set, or '⬤ CASEDIFF' for case-indifferent set.");
+            throw new IllegalStateException("Missing a valid type. Must be either '⬤ CASENSITIVE' (case-sensitive) or '⬤ CASEDIFF' (case-indifferent).");
         }
         String prefix = "◯ ELEMENTS-PER-ROW=";
         if (lines.get(3).startsWith(prefix)){
             String tail = lines.get(3).substring(prefix.length());
-            int value = Integer.parseInt(tail);
+            try {
+                int value = Integer.parseInt(tail);
+                if (value <= 0){
+                    throw new IllegalStateException("Missing a valid elements-per-row. Value must be an integer above 0.");
+                }
+            }
+            catch (NumberFormatException nfe) {
+                throw new IllegalStateException("Missing a valid elements-per-row. Value must be an integer above 0.");
+            }
         }
         else {
-            throw new IOException("Elements-per-row parameter is invalid. Elements-per-row has to be declared on row 4 and it must start with '◯ ELEMENTS-PER-ROW=' followed by an integer number.");
+            throw new IllegalStateException("Missing a valid elements-per-row. Must start with '◯ ELEMENTS-PER-ROW=' followed by a positive integer.");
         }
 
         if (!(lines.get(4).equals(">>"))) {
-            throw new IOException("Separator is invalid. Separator has to be on row 3 and it must be '>>'.");
+            throw new IOException("Missing a valid separator. Must be '>>'.");
         }
     }
 
@@ -47,7 +55,7 @@ public class MnozinaReader
         String title = lines.get(1).substring(2);
         String caseType = lines.get(2).substring(2);
         String elementsPerRow = lines.get(3).substring(19);
-        int elementAmount = getElementAmount(path);
+        int elementAmount = getSize(path);
         return new ArrayList<>(List.of(path + ".mnozina", title, caseType, elementsPerRow, String.valueOf(elementAmount)));
     }
 
@@ -71,7 +79,7 @@ public class MnozinaReader
             return CaseType.CASEDIFF;
         }
         else {
-            throw new IllegalArgumentException("Hmm case type..");
+            throw new IllegalStateException("Missing a valid type. Must be either '⬤ CASENSITIVE' (case-sensitive) or '⬤ CASEDIFF' (case-indifferent).");
         }
     }
 
@@ -104,7 +112,7 @@ public class MnozinaReader
         return null;
     }
 
-    public static int getElementAmount(String path) throws IOException {
+    public static int getSize(String path) throws IOException {
         checkIfValidFile(path);
 
         int amount = 0;

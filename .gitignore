@@ -4,4 +4,6 @@ out/
 *.class
 *.jar
 *.deb
+*.mnozina
+*.seznam
 /ispart/

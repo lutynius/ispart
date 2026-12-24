@@ -8,7 +8,7 @@ public class Main
 {
     static void main(String[] args){
 
-        if (getArg(args, 0).equals("--help") || getArg(args, 0).equals("-h") || getArg(args, 0).equals("help")){
+        if (getArg(args, 0).equals("--help") || getArg(args, 0).equals("-h") || getArg(args, 0).equals("help") || getArg(args, 0).equals("h")){
             System.out.println(Texts.HELP);
         }
         else if (getArg(args, 0).equals("new")){

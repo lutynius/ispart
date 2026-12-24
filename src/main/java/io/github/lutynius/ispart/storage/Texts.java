@@ -23,4 +23,38 @@ public class Texts {
 
     public static String INCOMPLETE_COMMAND_ADD_ELEMENT_MESSAGE = "Error: Incomplete command. The correct sequence is: ispart add <element> to <file-name-with-extension>.\n" + FOR_MORE_INFO_MESSAGE;
     public static String WRONG_FILETYPE_ERROR_MESSAGE = "Error: Ispart program only works with .mnozina and .seznam files.\n" + FOR_MORE_INFO_MESSAGE;
+
+    public static String HELP = """
+            Options:
+
+                General Options:
+           
+                    -h, --help, help                                                                    Prints this exact same output.
+            
+                Creating Options:
+           
+                    new mnozina <case-type> <elements-per-row> <file-name-without-extension>            Creates a new empty .mnozina file.
+                    new seznam <file-name-without-extension>                                            Creates a new empty .seznam file.
+            
+                Returning Options:
+            
+                    title <file-name-with-extension>                                                    Spits out a title of the file. Works identically on .seznam and .mnozina files.
+                    size <file-name-with-extension>                                                     Spits out the size (amount of elements) of the file. Works on .seznam and .mnozina files,
+                    pars <file-name-with-extension>                                                     Spits out the parameters of the file. Works on .seznam and .mnozina files.
+           
+                    get <ordinal> <seznam-file-without-extension>                                       Spits out the element of the ordinal you put in. Works only on .seznam files.
+                    get first <seznam-file-without-extension>                                           Spits out the first element. Works only on .seznam files.
+                    get last <seznam-file-without-extension>                                            Spits out the last element. Works only on .seznam files.
+           
+                    casetype <mnozina-file-without-extension>                                           Spits out the case-type of the .mnozina file. Works only on .mnozina files.
+                    elements-per-row <mnozina-file-without-extension>                                   Spits out the elements-per-row of the .mnozina file. Works only on .mnozina files.
+            
+                    getlist <seznam-file-without-extension>                                             Creates and spits out a formatted array-like list that consists of all the elements. Works only on .seznam files.
+                    getset <mnozina-file-without-extension>                                             Creates and spits out a formatted hashset-like list that consists of all the elements. Works only on .mnozina files.
+            
+                Modification Options:
+            
+                    add <element> to <file-name-without-extension>                                      Adds an element to the end of the file.
+            
+            """;
 }

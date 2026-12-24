@@ -8,7 +8,10 @@ public class Main
 {
     static void main(String[] args){
         System.out.println("die");
-        if (getArg(args, 0).equals("new")){
+        if (getArg(args, 0).equals("--help")){
+            System.out.println(Texts.HELP);
+        }
+        else if (getArg(args, 0).equals("new")){
             if (getArg(args, 1).equals("seznam")){
                 newSeznam(args);
             }

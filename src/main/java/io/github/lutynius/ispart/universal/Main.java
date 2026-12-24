@@ -97,6 +97,10 @@ public class Main
 
                 }
             }
+            else {
+                System.out.println("Error: Invalid command.");
+                System.out.println(Texts.FOR_MORE_INFO_MESSAGE);
+            }
         }
     }
 

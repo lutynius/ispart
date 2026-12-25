@@ -94,7 +94,7 @@ public class Main
             if (getArg(args, 1).equals("contains")){
                 String element = getArg(args, 2);
                 if (name.endsWith(".seznam")){
-
+                    SeznamOperations.contains(name, element);
                 }
             }
             else {

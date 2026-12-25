@@ -140,4 +140,17 @@ public class SeznamOperations
     public static void printArrayList(String name){
         System.out.println(SeznamReader.getArrayList(name));
     }
+
+    public static void contains(String name, String element){
+        try {
+            SeznamReader.checkIfValidFile(name);
+            SeznamReader.contains(name, element);
+        }
+        catch (NoSuchFileException nsfe){
+            System.out.println(Texts.noSuchFileMessage(name));
+        }
+        catch (IOException ioe){
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
+        }
+    }
 }

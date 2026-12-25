@@ -106,4 +106,18 @@ public class SeznamReader {
         }
         return null;
     }
+
+    public static boolean contains(String name, String target) throws IOException{
+        List<String> lines = Files.readAllLines(Path.of(name + ".seznam"));
+
+        for (int row = 3; row < lines.size(); row++){
+            String line = lines.get(row);
+            int dot = line.indexOf(". ");
+            String candidate = line.substring(dot + 2);
+            if (candidate.equals(target)){
+                return true;
+            }
+        }
+        return false;
+    }
 }

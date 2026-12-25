@@ -148,4 +148,21 @@ public class MnozinaOperations
     public static void printHashSet(String name){
         System.out.println(MnozinaReader.getHashSet(name));
     }
+
+    public static void contains(String name, String target){
+        String path = name.substring(0, name.length() - 8);
+        try {
+            MnozinaReader.checkIfValidFile(path);
+            System.out.println(MnozinaReader.contains(path, target));
+        }
+        catch (IllegalArgumentException | IllegalStateException nfe){
+            System.out.println("Error: " + nfe.getMessage());
+        }
+        catch (NoSuchFileException nsfe){
+            System.out.println(Texts.noSuchFileMessage(name));;
+        }
+        catch (IOException ioe){
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
+        }
+    }
 }

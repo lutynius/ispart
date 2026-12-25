@@ -126,4 +126,18 @@ public class MnozinaReader
         }
         return amount;
     }
+
+    public static boolean contains(String path, String target) throws IOException {
+        List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
+
+        for (int row = 5; row < lines.size(); row++){
+            String[] elementsInRow = lines.get(row).split(";");
+            for (String candidate : elementsInRow){
+                if (candidate.equals(target)){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 }

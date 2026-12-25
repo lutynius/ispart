@@ -96,6 +96,12 @@ public class Main
                 if (name.endsWith(".seznam")){
                     SeznamOperations.contains(name, element);
                 }
+                else if (name.endsWith(".mnozina")){
+                    MnozinaOperations.contains(name, element);
+                }
+                else {
+                    System.out.println(Texts.WRONG_FILETYPE_ERROR_MESSAGE);
+                }
             }
             else {
                 System.out.println("Error: Invalid command.");

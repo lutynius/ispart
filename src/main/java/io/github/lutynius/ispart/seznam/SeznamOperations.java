@@ -144,7 +144,7 @@ public class SeznamOperations
     public static void contains(String name, String element){
         try {
             SeznamReader.checkIfValidFile(name);
-            SeznamReader.contains(name, element);
+            System.out.println(SeznamReader.contains(name, element));
         }
         catch (NoSuchFileException nsfe){
             System.out.println(Texts.noSuchFileMessage(name));

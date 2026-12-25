@@ -10,16 +10,16 @@ public class SeznamReader {
     public static void checkIfValidFile(String path) throws IOException {
         List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
         if (lines.size() < 3) {
-            throw new IOException("File parameters are invalid. There must be at least 3 rows of content for every .seznam file.");
+            throw new IllegalStateException("File parameters are invalid. There must be at least 3 rows of content for every .seznam file.");
         }
         if (!(lines.get(0).equals("@ SEZNAM"))) {
-            throw new IOException("Header is invalid. Header has to be on row 1 and it must be '@ SEZNAM'.");
+            throw new IllegalStateException("Header is invalid. Header has to be on row 1 and it must be '@ SEZNAM'.");
         }
         if (!(lines.get(1).startsWith("# "))) {
-            throw new IOException("Title is invalid. Title has to be on row 2 and it must start with '# '.");
+            throw new IllegalStateException("Title is invalid. Title has to be on row 2 and it must start with '# '.");
         }
         if (!(lines.get(2).equals(">>"))) {
-            throw new IOException("Separator is invalid. Separator has to be on row 3 and it must be '>>'.");
+            throw new IllegalStateException("Separator is invalid. Separator has to be on row 3 and it must be '>>'.");
         }
     }
 

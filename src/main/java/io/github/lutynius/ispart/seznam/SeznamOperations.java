@@ -5,9 +5,7 @@ import io.github.lutynius.ispart.storage.Texts;
 import java.io.IOException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.NoSuchFileException;
-import java.nio.file.Path;
 import java.util.List;
-import java.util.Scanner;
 
 public class SeznamOperations
 {
@@ -33,6 +31,9 @@ public class SeznamOperations
             System.out.println("Title: " + parameters.get(1));
             System.out.println("Amount of elements: " + parameters.get(2));
         }
+        catch (IllegalStateException ise){
+            System.out.println("Error: " + ise.getMessage());
+        }
         catch (NoSuchFileException nsfe){
             System.out.println(Texts.noSuchFileMessage(name + ".seznam"));
         }
@@ -46,6 +47,9 @@ public class SeznamOperations
         try {
             SeznamReader.checkIfValidFile(path);
             System.out.println(SeznamReader.getTitle(path));
+        }
+        catch (IllegalStateException ise){
+            System.out.println("Error: " + ise.getMessage());
         }
         catch (NoSuchFileException nsfe){
             System.out.println(Texts.noSuchFileMessage(name));
@@ -61,6 +65,9 @@ public class SeznamOperations
             SeznamReader.checkIfValidFile(name);
             SeznamWriter.writeElement(name, element);
         }
+        catch (IllegalStateException ise){
+            System.out.println("Error: " + ise.getMessage());
+        }
         catch (NoSuchFileException nsfe){
             System.out.println(Texts.noSuchFileMessage(name + ".seznam"));
         }
@@ -75,8 +82,8 @@ public class SeznamOperations
             SeznamReader.checkIfValidFile(path);
             System.out.println(SeznamReader.getSize(path));
         }
-        catch (IllegalArgumentException iae){
-            System.out.println("Error: " + iae.getMessage());
+        catch (IllegalStateException | IllegalArgumentException ise){
+            System.out.println("Error: " + ise.getMessage());
         }
         catch (NoSuchFileException nsfe){
             System.out.println(Texts.noSuchFileMessage(name));
@@ -91,8 +98,8 @@ public class SeznamOperations
             SeznamReader.checkIfValidFile(name);
             System.out.println(SeznamReader.getFirstElement(name));
         }
-        catch (IllegalArgumentException iae){
-            System.out.println("Error: " + iae.getMessage());
+        catch (IllegalStateException | IllegalArgumentException ise){
+            System.out.println("Error: " + ise.getMessage());
         }
         catch (NoSuchFileException nsfe){
             System.out.println(Texts.noSuchFileMessage(name + ".seznam"));
@@ -107,8 +114,8 @@ public class SeznamOperations
             SeznamReader.checkIfValidFile(name);
             System.out.println(SeznamReader.getLastElement(name));
         }
-        catch (IllegalArgumentException iae){
-            System.out.println("Error: " + iae.getMessage());
+        catch (IllegalStateException | IllegalArgumentException ise){
+            System.out.println("Error: " + ise.getMessage());
         }
         catch (NoSuchFileException nsfe){
             System.out.println(Texts.noSuchFileMessage(name + ".seznam"));
@@ -126,8 +133,8 @@ public class SeznamOperations
         catch (NumberFormatException nfe){
             System.out.println("Error: Ordinal must be an integer above 0.");
         }
-        catch (IllegalArgumentException iae){
-            System.out.println("Error: " + iae.getMessage());
+        catch (IllegalStateException | IllegalArgumentException ise){
+            System.out.println("Error: " + ise.getMessage());
         }
         catch (NoSuchFileException nsfe){
             System.out.println(Texts.noSuchFileMessage(name));
@@ -145,6 +152,9 @@ public class SeznamOperations
         try {
             SeznamReader.checkIfValidFile(name);
             System.out.println(SeznamReader.contains(name, element));
+        }
+        catch (IllegalStateException ise){
+            System.out.println("Error: " + ise.getMessage());
         }
         catch (NoSuchFileException nsfe){
             System.out.println(Texts.noSuchFileMessage(name));

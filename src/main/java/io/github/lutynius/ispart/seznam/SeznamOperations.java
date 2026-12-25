@@ -149,9 +149,11 @@ public class SeznamOperations
     }
 
     public static void contains(String name, String element){
+        String path = name.substring(0, name.length() - 7);
+
         try {
-            SeznamReader.checkIfValidFile(name);
-            System.out.println(SeznamReader.contains(name, element));
+            SeznamReader.checkIfValidFile(path);
+            System.out.println(SeznamReader.contains(path, element));
         }
         catch (IllegalStateException ise){
             System.out.println("Error: " + ise.getMessage());

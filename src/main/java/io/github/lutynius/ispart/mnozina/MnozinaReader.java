@@ -140,4 +140,15 @@ public class MnozinaReader
         }
         return false;
     }
+
+    public static void listOut(String path) throws IOException {
+        List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
+
+        for (int row = 5; row < lines.size(); row++){
+            String[] elements = lines.get(row).split(";");
+            for (String element : elements){
+                System.out.println(element);
+            }
+        }
+    }
 }

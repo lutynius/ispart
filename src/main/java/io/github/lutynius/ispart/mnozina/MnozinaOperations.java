@@ -165,4 +165,22 @@ public class MnozinaOperations
             System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
         }
     }
+
+    public static void listOut(String name) {
+        String path = name.substring(0, name.length() - 8);
+
+        try {
+            MnozinaReader.checkIfValidFile(path);
+            MnozinaReader.listOut(path);
+        }
+        catch (IllegalStateException ise) {
+            System.out.println("Error: " + ise.getMessage());
+        }
+        catch (NoSuchFileException nsfe) {
+            System.out.println(Texts.noSuchFileMessage(name));
+        }
+        catch (IOException ioe) {
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
+        }
+    }
 }

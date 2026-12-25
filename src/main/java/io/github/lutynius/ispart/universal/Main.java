@@ -95,7 +95,7 @@ public class Main
                 SeznamOperations.listOut(name);
             }
             else if (name.endsWith(".mnozina")){
-
+                MnozinaOperations.listOut(name);
             }
             else {
                 System.out.println(Texts.WRONG_FILETYPE_ERROR_MESSAGE);

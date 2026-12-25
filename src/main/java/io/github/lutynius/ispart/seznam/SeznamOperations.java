@@ -165,4 +165,22 @@ public class SeznamOperations
             System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
         }
     }
+
+    public static void listOut(String name) {
+        String path = name.substring(0, name.length() - 7);
+
+        try {
+            SeznamReader.checkIfValidFile(path);
+            SeznamReader.listOut(path);
+        }
+        catch (IllegalStateException ise) {
+            System.out.println("Error: " + ise.getMessage());
+        }
+        catch (NoSuchFileException nsfe) {
+            System.out.println(Texts.noSuchFileMessage(name));
+        }
+        catch (IOException ioe) {
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
+        }
+    }
 }

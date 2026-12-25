@@ -89,6 +89,18 @@ public class Main
             String name = getArg(args, 1);
             MnozinaOperations.printElementsPerRow(name);
         }
+        else if (getArg(args, 0).equals("listout")){
+            String name = getArg(args, 1);
+            if (name.endsWith(".seznam")){
+                SeznamOperations.listOut(name);
+            }
+            else if (name.endsWith(".mnozina")){
+
+            }
+            else {
+                System.out.println(Texts.WRONG_FILETYPE_ERROR_MESSAGE);
+            }
+        }
         else {
             String name = getArg(args, 0);
             if (getArg(args, 1).equals("contains")){

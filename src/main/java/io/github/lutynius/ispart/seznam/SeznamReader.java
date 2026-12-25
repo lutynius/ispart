@@ -120,4 +120,13 @@ public class SeznamReader {
         }
         return false;
     }
+
+    public static void listOut(String path) throws IOException {
+        List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
+
+        for (int row = 3; row < lines.size(); row++){
+            String line = lines.get(row);
+            System.out.println(line);
+        }
+    }
 }

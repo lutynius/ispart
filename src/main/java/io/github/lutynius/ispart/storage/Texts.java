@@ -26,13 +26,13 @@ public class Texts {
 
     public static String HELP = """
             Options:
-
+            
                 General Options:
-           
-                    -h, --help, help                                                                    Prints this exact same output.
+            
+                    -h, --help, help, h                                                                 Prints this exact same output.
             
                 Creating Options:
-           
+            
                     new mnozina <case-type> <elements-per-row> <file-name-without-extension>            Creates a new empty .mnozina file.
                     new seznam <file-name-without-extension>                                            Creates a new empty .seznam file.
             
@@ -41,11 +41,11 @@ public class Texts {
                     title <file-name-with-extension>                        Spits out a title of the file. Works identically on .seznam and .mnozina files.
                     size <file-name-with-extension>                         Spits out the size (amount of elements) of the file. Works on .seznam and .mnozina files,
                     pars <file-name-with-extension>                         Spits out the parameters of the file. Works on .seznam and .mnozina files.
-           
+            
                     get <ordinal> <seznam-file-without-extension>           Spits out the element of the ordinal you put in. Works only on .seznam files.
                     get first <seznam-file-without-extension>               Spits out the first element. Works only on .seznam files.
                     get last <seznam-file-without-extension>                Spits out the last element. Works only on .seznam files.
-           
+            
                     casetype <mnozina-file-without-extension>               Spits out the case-type of the .mnozina file. Works only on .mnozina files.
                     elements-per-row <mnozina-file-without-extension>       Spits out the elements-per-row of the .mnozina file. Works only on .mnozina files.
             
@@ -58,7 +58,7 @@ public class Texts {
             
                 Modification Options:
             
-                    add <element> to <file-name-without-extension>          Adds an element to the end of the file.
+                    add <element> to <file-name-with-extension>             Adds an element to the end of the file.
             
             """;
 }

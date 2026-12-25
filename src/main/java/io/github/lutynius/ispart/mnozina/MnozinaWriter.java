@@ -62,7 +62,10 @@ public class MnozinaWriter
         List<String> lines = Files.readAllLines(path);
         String[] elementsInLastRow = lines.getLast().split(";");
 
-        if (elementsInLastRow.length < elementsPerRow){
+        if (lines.size() == 5){
+            Files.writeString(path, element + ";", StandardOpenOption.APPEND);
+        }
+        else if (elementsInLastRow.length < elementsPerRow){
             Files.writeString(path, element + ";", StandardOpenOption.APPEND);
         }
         else {

@@ -11,41 +11,39 @@ import java.util.List;
 
 public class MnozinaWriter
 {
-    public static void createFile(String path) throws IOException {
-        Files.createFile(Path.of(path + ".mnozina"));
+    public static void createFile(Path path) throws IOException {
+        Files.createFile(path);
     }
 
-    public static void writeHeader(String path) throws IOException {
-        Files.writeString(Path.of(path + ".mnozina"), "@ MNOZINA\n", StandardOpenOption.APPEND);
+    public static void writeHeader(Path path) throws IOException {
+        Files.writeString(path, "@ MNOZINA\n", StandardOpenOption.APPEND);
     }
 
-    public static void writeTitle(String path, String title) throws IOException {
-        Files.writeString(Path.of(path + ".mnozina"), "# " + title + "\n", StandardOpenOption.APPEND);
+    public static void writeTitle(Path path, String title) throws IOException {
+        Files.writeString(path, "# " + title + "\n", StandardOpenOption.APPEND);
     }
 
-    public static void writeSeperator(String path) throws IOException {
-        Files.writeString(Path.of(path + ".mnozina"), ">>\n", StandardOpenOption.APPEND);
+    public static void writeSeperator(Path path) throws IOException {
+        Files.writeString(path, ">>\n", StandardOpenOption.APPEND);
     }
 
-    public static void writeCaseType(String path, CaseType caseType) throws IOException {
+    public static void writeCaseType(Path path, CaseType caseType) throws IOException {
         if (caseType == CaseType.CASENSITIVE) {
-            Files.writeString(Path.of(path + ".mnozina"), "⬤ CASENSITIVE\n", StandardOpenOption.APPEND);
+            Files.writeString(path, "⬤ CASENSITIVE\n", StandardOpenOption.APPEND);
         }
         else {
-            Files.writeString(Path.of(path + ".mnozina"), "⬤ CASEDIFF\n", StandardOpenOption.APPEND);
+            Files.writeString(path, "⬤ CASEDIFF\n", StandardOpenOption.APPEND);
         }
     }
 
-    public static void writeElementAmountPerRow(String path, int amount) throws IOException{
-        Files.writeString(Path.of(path + ".mnozina"), "◯ ELEMENTS-PER-ROW=" + amount + "\n", StandardOpenOption.APPEND);
+    public static void writeElementAmountPerRow(Path path, int amount) throws IOException{
+        Files.writeString(path, "◯ ELEMENTS-PER-ROW=" + amount + "\n", StandardOpenOption.APPEND);
     }
 
-    public static void writeElement(String name, String element) throws IOException {
-        Path path = Path.of(name + ".mnozina");
-
-        HashSet<String> set = MnozinaReader.getHashSet(name);
-        CaseType type = MnozinaReader.getCaseType(name);
-        int elementsPerRow = MnozinaReader.getElementsPerRow(name);
+    public static void writeElement(Path path, String element) throws IOException {
+        HashSet<String> set = MnozinaReader.getHashSet(path);
+        CaseType type = MnozinaReader.getCaseType(path);
+        int elementsPerRow = MnozinaReader.getElementsPerRow(path);
 
         if (type == CaseType.CASENSITIVE){
             if (set.contains(element)) {

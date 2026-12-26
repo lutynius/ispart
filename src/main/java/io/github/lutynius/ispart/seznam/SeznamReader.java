@@ -7,8 +7,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class SeznamReader {
-    public static void checkIfValidFile(String path) throws IOException {
-        List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
+
+    public static void checkIfValidFile(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
+
         if (lines.size() < 3) {
             throw new IllegalStateException("File parameters are invalid. There must be at least 3 rows of content for every .seznam file.");
         }
@@ -23,34 +25,34 @@ public class SeznamReader {
         }
     }
 
-    public static List<String> getFileParameters(String path) throws IOException {
-        List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
+    public static List<String> getFileParameters(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
 
         String title = lines.get(1).substring(2);
         int elementAmount = getSize(path);
-        return new ArrayList<>(List.of(path + ".seznam", title, String.valueOf(elementAmount)));
+        return new ArrayList<>(List.of(String.valueOf(path), title, String.valueOf(elementAmount)));
     }
 
-    public static String getTitle(String path) throws IOException {
+    public static String getTitle(Path path) throws IOException {
         checkIfValidFile(path);
 
-        List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
+        List<String> lines = Files.readAllLines(path);
         String title = lines.get(1).substring(2);
         return title;
     }
 
-    public static int getSize(String path) throws IOException {
+    public static int getSize(Path path) throws IOException {
         checkIfValidFile(path);
 
-        List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
+        List<String> lines = Files.readAllLines(path);
         int elementAmount = lines.size() - 3;
         return elementAmount;
     }
 
-    public static String getLastElement(String path) throws IOException {
+    public static String getLastElement(Path path) throws IOException {
         checkIfValidFile(path);
 
-        List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
+        List<String> lines = Files.readAllLines(path);
         if (lines.size() < 4){
             throw new IllegalStateException("You cannot get the last element in an empty .seznam file");
         }
@@ -60,10 +62,10 @@ public class SeznamReader {
         return element;
     }
 
-    public static String getFirstElement(String path) throws IOException {
+    public static String getFirstElement(Path path) throws IOException {
         checkIfValidFile(path);
 
-        List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
+        List<String> lines = Files.readAllLines(path);
         if (lines.size() < 4){
             throw new IllegalStateException("You cannot get the first element in an empty .seznam file");
         }
@@ -73,7 +75,7 @@ public class SeznamReader {
         return element;
     }
 
-    public static String getElement(String path, int ordinal) throws IOException {
+    public static String getElement(Path path, int ordinal) throws IOException {
         checkIfValidFile(path);
 
         if (ordinal < 1){
@@ -82,16 +84,17 @@ public class SeznamReader {
         else if (ordinal > getSize(path)){
             throw new IllegalArgumentException("Ordinal cannot exceed the amount of elements.");
         }
-        List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
+        List<String> lines = Files.readAllLines(path);
         String line = lines.get(ordinal + 2);
         int dot = line.indexOf(". ");
         String element = line.substring(dot + 2);
         return element;
     }
 
-    public static ArrayList<String> getArrayList(String path) throws IOException {
-        List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
+    public static ArrayList<String> getArrayList(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
         ArrayList<String> elements = new ArrayList<>();
+
         for (int row = 3; row < lines.size(); row++){
             String line = lines.get(row);
             int dot = line.indexOf(". ");
@@ -102,8 +105,8 @@ public class SeznamReader {
         return elements;
     }
 
-    public static boolean contains(String name, String target) throws IOException{
-        List<String> lines = Files.readAllLines(Path.of(name + ".seznam"));
+    public static boolean contains(Path path, String target) throws IOException{
+        List<String> lines = Files.readAllLines(path);
 
         for (int row = 3; row < lines.size(); row++){
             String line = lines.get(row);
@@ -116,8 +119,8 @@ public class SeznamReader {
         return false;
     }
 
-    public static void listOut(String path) throws IOException {
-        List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
+    public static void listOut(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
 
         for (int row = 3; row < lines.size(); row++){
             String line = lines.get(row);

@@ -5,19 +5,22 @@ import io.github.lutynius.ispart.storage.Texts;
 import java.io.IOException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.NoSuchFileException;
+import java.nio.file.Path;
 import java.util.List;
 
 public class SeznamOperations
 {
     public static void buildFile(String name, String title){
+        Path path = Path.of(name + ".seznam");
+
         try {
-            SeznamWriter.createFile(name);
-            SeznamWriter.writeHeader(name);
-            SeznamWriter.writeTitle(name, title);
-            SeznamWriter.writeSeperator(name);
+            SeznamWriter.createFile(path);
+            SeznamWriter.writeHeader(path);
+            SeznamWriter.writeTitle(path, title);
+            SeznamWriter.writeSeperator(path);
         }
         catch (FileAlreadyExistsException faee){
-            System.out.println(Texts.suchFileExists(name + ".seznam"));
+            System.out.println(Texts.suchFileExists(String.valueOf(path)));
         }
         catch (IOException ioe){
             System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
@@ -25,7 +28,7 @@ public class SeznamOperations
     }
 
     public static void printFileParameters(String name){
-        String path = name.substring(0, name.length() - 7);
+        Path path = Path.of(name);
 
         try {
             SeznamReader.checkIfValidFile(path);
@@ -45,7 +48,8 @@ public class SeznamOperations
     }
 
     public static void printTitle(String name){
-        String path = name.substring(0, name.length() - 7);
+        Path path = Path.of(name);
+
         try {
             SeznamReader.checkIfValidFile(path);
             System.out.println(SeznamReader.getTitle(path));
@@ -62,16 +66,17 @@ public class SeznamOperations
     }
 
     public static void addElement(String name, String element){
-        name = name.substring(0, name.length() - 7);
+        Path path = Path.of(name);
+
         try {
-            SeznamReader.checkIfValidFile(name);
-            SeznamWriter.writeElement(name, element);
+            SeznamReader.checkIfValidFile(path);
+            SeznamWriter.writeElement(path, element);
         }
         catch (IllegalStateException ise){
             System.out.println("Error: " + ise.getMessage());
         }
         catch (NoSuchFileException nsfe){
-            System.out.println(Texts.noSuchFileMessage(name + ".seznam"));
+            System.out.println(Texts.noSuchFileMessage(name));
         }
         catch (IOException ioe){
             System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
@@ -79,7 +84,8 @@ public class SeznamOperations
     }
 
     public static void printSize(String name){
-        String path = name.substring(0, name.length() - 7);
+        Path path = Path.of(name);
+
         try {
             SeznamReader.checkIfValidFile(path);
             System.out.println(SeznamReader.getSize(path));
@@ -96,9 +102,11 @@ public class SeznamOperations
     }
 
     public static void printFirstElement(String name){
+        Path path = Path.of(name + ".seznam");
+
         try {
-            SeznamReader.checkIfValidFile(name);
-            System.out.println(SeznamReader.getFirstElement(name));
+            SeznamReader.checkIfValidFile(path);
+            System.out.println(SeznamReader.getFirstElement(path));
         }
         catch (IndexOutOfBoundsException ioobe){
             System.out.println("Error: " + ioobe);
@@ -107,7 +115,7 @@ public class SeznamOperations
             System.out.println("Error: " + ise.getMessage());
         }
         catch (NoSuchFileException nsfe){
-            System.out.println(Texts.noSuchFileMessage(name + ".seznam"));
+            System.out.println(Texts.noSuchFileMessage(String.valueOf(path)));
         }
         catch (IOException ioe){
             System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
@@ -115,9 +123,11 @@ public class SeznamOperations
     }
 
     public static void printLastElement(String name){
+        Path path = Path.of(name + ".seznam");
+
         try {
-            SeznamReader.checkIfValidFile(name);
-            System.out.println(SeznamReader.getLastElement(name));
+            SeznamReader.checkIfValidFile(path);
+            System.out.println(SeznamReader.getLastElement(path));
         }
         catch (IndexOutOfBoundsException ioobe){
             System.out.println("idk crashed");
@@ -126,7 +136,7 @@ public class SeznamOperations
             System.out.println("Error: " + ise.getMessage());
         }
         catch (NoSuchFileException nsfe){
-            System.out.println(Texts.noSuchFileMessage(name + ".seznam"));
+            System.out.println(Texts.noSuchFileMessage(String.valueOf(path)));
         }
         catch (IOException ioe){
             System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
@@ -134,12 +144,14 @@ public class SeznamOperations
     }
 
     public static void printElement(String name, String ordinal){
+        Path path = Path.of(name + ".seznam");
+
         try {
-            SeznamReader.checkIfValidFile(name);
-            System.out.println(SeznamReader.getElement(name, Integer.parseInt(ordinal)));
+            SeznamReader.checkIfValidFile(path);
+            System.out.println(SeznamReader.getElement(path, Integer.parseInt(ordinal)));
         }
         catch (IndexOutOfBoundsException ioobe){
-            System.out.println("idk crashed");
+            System.out.println("Error: Something very unexpected happened\n" + Texts.FOR_MORE_INFO_MESSAGE);
         }
         catch (NumberFormatException nfe){
             System.out.println("Error: Ordinal must be an integer above 0.");
@@ -148,7 +160,7 @@ public class SeznamOperations
             System.out.println("Error: " + ise.getMessage());
         }
         catch (NoSuchFileException nsfe){
-            System.out.println(Texts.noSuchFileMessage(name));
+            System.out.println(Texts.noSuchFileMessage(String.valueOf(path)));
         }
         catch (IOException ioe){
             System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
@@ -156,15 +168,17 @@ public class SeznamOperations
     }
 
     public static void printArrayList(String name){
+        Path path = Path.of(name + ".seznam");
+
         try {
-            SeznamReader.checkIfValidFile(name);
-            System.out.println(SeznamReader.getArrayList(name));
+            SeznamReader.checkIfValidFile(path);
+            System.out.println(SeznamReader.getArrayList(path));
         }
         catch (IllegalStateException ise) {
             System.out.println("Error: " + ise.getMessage());
         }
         catch (NoSuchFileException nsfe){
-            System.out.println(Texts.noSuchFileMessage(name));
+            System.out.println(Texts.noSuchFileMessage(String.valueOf(path)));
         }
         catch (IOException ioe){
             System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
@@ -172,10 +186,9 @@ public class SeznamOperations
     }
 
     public static void contains(String name, String element){
-        String path = name.substring(0, name.length() - 7);
+        Path path = Path.of(name);
 
         try {
-            SeznamReader.checkIfValidFile(path);
             SeznamReader.checkIfValidFile(path);
             System.out.println(SeznamReader.contains(path, element));
         }
@@ -191,7 +204,7 @@ public class SeznamOperations
     }
 
     public static void listOut(String name) {
-        String path = name.substring(0, name.length() - 7);
+        Path path = Path.of(name);
 
         try {
             SeznamReader.checkIfValidFile(path);

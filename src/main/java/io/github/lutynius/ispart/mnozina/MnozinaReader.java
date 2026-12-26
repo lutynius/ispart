@@ -11,8 +11,8 @@ import java.util.List;
 
 public class MnozinaReader
 {
-    public static void checkIfValidFile(String path) throws IOException {
-        List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
+    public static void checkIfValidFile(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
         if (lines.size() < 5){
             throw new IllegalStateException("Invalid file state. Missing either header, title, type, elements-per-row, or a separator.");
         }
@@ -47,28 +47,28 @@ public class MnozinaReader
         }
     }
 
-    public static List<String> getFileParameters(String path) throws IOException {
-        List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
+    public static List<String> getFileParameters(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
 
         String title = lines.get(1).substring(2);
         String caseType = lines.get(2).substring(2);
         String elementsPerRow = lines.get(3).substring(19);
         int elementAmount = getSize(path);
-        return new ArrayList<>(List.of(path + ".mnozina", title, caseType, elementsPerRow, String.valueOf(elementAmount)));
+        return new ArrayList<String>(List.of(String.valueOf(path), title, caseType, elementsPerRow, String.valueOf(elementAmount)));
     }
 
-    public static String getTitle(String path) throws IOException {
+    public static String getTitle(Path path) throws IOException {
         checkIfValidFile(path);
 
-        List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
+        List<String> lines = Files.readAllLines(path);
         String title = lines.get(1).substring(2);
         return title;
     }
 
-    public static CaseType getCaseType(String path) throws IOException {
+    public static CaseType getCaseType(Path path) throws IOException {
         checkIfValidFile(path);
 
-        List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
+        List<String> lines = Files.readAllLines(path);
         String caseType = lines.get(2).substring(2);
         if (caseType.equals("CASENSITIVE")){
             return CaseType.CASENSITIVE;
@@ -81,17 +81,17 @@ public class MnozinaReader
         }
     }
 
-    public static int getElementsPerRow(String path) throws IOException {
+    public static int getElementsPerRow(Path path) throws IOException {
         checkIfValidFile(path);
 
-        List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
+        List<String> lines = Files.readAllLines(path);
         String elementsPerRow = lines.get(3).substring(19);
         return Integer.parseInt(elementsPerRow);
     }
 
-    public static HashSet<String> getHashSet(String path) throws IOException {
+    public static HashSet<String> getHashSet(Path path) throws IOException {
         HashSet<String> hashSet = new HashSet<>();
-        List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
+        List<String> lines = Files.readAllLines(path);
 
         for (int row = 5; row < lines.size(); row++){
             String[] elementsInRow = lines.get(row).split(";");
@@ -102,11 +102,11 @@ public class MnozinaReader
         return hashSet;
     }
 
-    public static int getSize(String path) throws IOException {
+    public static int getSize(Path path) throws IOException {
         checkIfValidFile(path);
 
         int amount = 0;
-        List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
+        List<String> lines = Files.readAllLines(path);
 
         for (int row = 5; row < lines.size(); row++){
             String[] elementsInRow = lines.get(row).split(";");
@@ -117,8 +117,8 @@ public class MnozinaReader
         return amount;
     }
 
-    public static boolean contains(String path, String target) throws IOException {
-        List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
+    public static boolean contains(Path path, String target) throws IOException {
+        List<String> lines = Files.readAllLines(path);
 
         for (int row = 5; row < lines.size(); row++){
             String[] elementsInRow = lines.get(row).split(";");
@@ -131,8 +131,8 @@ public class MnozinaReader
         return false;
     }
 
-    public static void listOut(String path) throws IOException {
-        List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
+    public static void listOut(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
 
         for (int row = 5; row < lines.size(); row++){
             String[] elements = lines.get(row).split(";");

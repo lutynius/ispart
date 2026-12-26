@@ -5,23 +5,23 @@ import java.nio.file.*;
 
 public class SeznamWriter
 {
-    public static void createFile(String path) throws IOException {
-        Files.createFile(Path.of(path + ".seznam"));
+    public static void createFile(Path path) throws IOException {
+        Files.createFile(path);
     }
 
-    public static void writeHeader(String path) throws IOException {
-        Files.writeString(Path.of(path + ".seznam"), "@ SEZNAM\n", StandardOpenOption.APPEND);
+    public static void writeHeader(Path path) throws IOException {
+        Files.writeString(path, "@ SEZNAM\n", StandardOpenOption.APPEND);
     }
 
-    public static void writeTitle(String path, String title) throws IOException {
-        Files.writeString(Path.of(path + ".seznam"), "# " + title + "\n", StandardOpenOption.APPEND);
+    public static void writeTitle(Path path, String title) throws IOException {
+        Files.writeString(path, "# " + title + "\n", StandardOpenOption.APPEND);
     }
 
-    public static void writeSeperator(String path) throws IOException {
-        Files.writeString(Path.of(path + ".seznam"), ">>\n", StandardOpenOption.APPEND);
+    public static void writeSeperator(Path path) throws IOException {
+        Files.writeString(path, ">>\n", StandardOpenOption.APPEND);
     }
 
-    public static void writeElement(String path, String element) throws IOException {
-        Files.writeString(Path.of(path + ".seznam"), (SeznamReader.getSize(path) + 1) + ". " + element + "\n", StandardOpenOption.APPEND);
+    public static void writeElement(Path path, String element) throws IOException {
+        Files.writeString(path, (SeznamReader.getSize(path) + 1) + ". " + element + "\n", StandardOpenOption.APPEND);
     }
 }

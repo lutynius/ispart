@@ -1,6 +1,6 @@
 # v1.0.0 "Release"
 
-### December 25 2026
+### December 26 2026
 
 ## What's new
 
@@ -69,6 +69,7 @@ Options:
 ```
 
 ## What's changed
+
 ### Cleaner code
 
 - Cleaned the code a lot for readability and usability
@@ -76,6 +77,14 @@ Options:
 ### More secured code
 
 - Cleaning the code also made it safer and guarded
+
+### Setting up clean seperate roles
+
+- Readers/Writers handle dumb IO writing/reading, while Operations handle individual operations
+- Readers/Writers throw exceptions, Operations catch them
+- Terminal commands result in running Operations methods
+- Operations methods consist of many Readers/Writers methods
+- Operations now have a helper method that builds the path variable accordingly to the user's input and Operations' purpose
 
 &emsp;
 ---

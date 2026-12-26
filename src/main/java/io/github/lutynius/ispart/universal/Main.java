@@ -159,7 +159,7 @@ public class Main
                 MnozinaOperations.buildFile(name, title, getArg(args, 4), elementsPerRow);
             }
             else {
-                System.out.println(Texts.CASE_TYPE_BASH_INPUT_IS_INVALID_ERROR_MESSAGE);
+                System.out.println("Error: " + Texts.CASE_TYPE_BASH_INPUT_IS_INVALID_ERROR_MESSAGE);
             }
         }
         else if (getArg(args, 2).equals("s")){
@@ -215,7 +215,7 @@ public class Main
             }
         }
         else {
-            System.out.println(Texts.CASE_TYPE_BASH_INPUT_IS_INVALID_ERROR_MESSAGE);
+            System.out.println("Error: " + Texts.CASE_TYPE_BASH_INPUT_IS_INVALID_ERROR_MESSAGE);
         }
     }
 

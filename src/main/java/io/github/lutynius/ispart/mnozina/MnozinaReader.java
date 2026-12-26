@@ -58,16 +58,12 @@ public class MnozinaReader
     }
 
     public static String getTitle(Path path) throws IOException {
-        checkIfValidFile(path);
-
         List<String> lines = Files.readAllLines(path);
         String title = lines.get(1).substring(2);
         return title;
     }
 
     public static CaseType getCaseType(Path path) throws IOException {
-        checkIfValidFile(path);
-
         List<String> lines = Files.readAllLines(path);
         String caseType = lines.get(2).substring(2);
         if (caseType.equals("CASENSITIVE")){
@@ -82,8 +78,6 @@ public class MnozinaReader
     }
 
     public static int getElementsPerRow(Path path) throws IOException {
-        checkIfValidFile(path);
-
         List<String> lines = Files.readAllLines(path);
         String elementsPerRow = lines.get(3).substring(19);
         return Integer.parseInt(elementsPerRow);
@@ -103,8 +97,6 @@ public class MnozinaReader
     }
 
     public static int getSize(Path path) throws IOException {
-        checkIfValidFile(path);
-
         int amount = 0;
         List<String> lines = Files.readAllLines(path);
 
@@ -120,11 +112,23 @@ public class MnozinaReader
     public static boolean contains(Path path, String target) throws IOException {
         List<String> lines = Files.readAllLines(path);
 
-        for (int row = 5; row < lines.size(); row++){
-            String[] elementsInRow = lines.get(row).split(";");
-            for (String candidate : elementsInRow){
-                if (candidate.equals(target)){
-                    return true;
+        if (getCaseType(path) == CaseType.CASENSITIVE) {
+            for (int row = 5; row < lines.size(); row++){
+                String[] elementsInRow = lines.get(row).split(";");
+                for (String candidate : elementsInRow){
+                    if (candidate.equals(target)){
+                        return true;
+                    }
+                }
+            }
+        }
+        else {
+            for (int row = 5; row < lines.size(); row++){
+                String[] elementsInRow = lines.get(row).split(";");
+                for (String candidate : elementsInRow){
+                    if (candidate.equalsIgnoreCase(target)){
+                        return true;
+                    }
                 }
             }
         }

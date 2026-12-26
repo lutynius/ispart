@@ -60,14 +60,14 @@ public class MnozinaWriter
         List<String> lines = Files.readAllLines(path);
         String[] elementsInLastRow = lines.getLast().split(";");
 
-        if (lines.size() == 5){
+        if (lines.size() < 6){
             Files.writeString(path, element + ";", StandardOpenOption.APPEND);
         }
-        else if (elementsInLastRow.length < elementsPerRow){
-            Files.writeString(path, element + ";", StandardOpenOption.APPEND);
+        else if (elementsInLastRow.length >= elementsPerRow){
+            Files.writeString(path, "\n" + element + ";", StandardOpenOption.APPEND);
         }
         else {
-            Files.writeString(path, "\n" + element + ";", StandardOpenOption.APPEND);
+            Files.writeString(path, element + ";", StandardOpenOption.APPEND);
         }
     }
 }

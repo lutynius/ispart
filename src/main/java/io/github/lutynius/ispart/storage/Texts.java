@@ -11,7 +11,7 @@ public class Texts {
         return "Error: Such file of a name '" + name + "' already exists within the directory.";
     }
 
-    public static final String CASE_TYPE_BASH_INPUT_IS_INVALID_ERROR_MESSAGE = "Error: You typed an invalid input for the file's case type.\n" + "The valid input options are only 's' for case-sensitive and 'd' for case-indifferent.\n" + "The mandatory format is: ispart new mnozina <case-type> <elements-per-row> <file-name-without-extension>\n" + FOR_MORE_INFO_MESSAGE;
+    public static final String CASE_TYPE_BASH_INPUT_IS_INVALID_ERROR_MESSAGE = "You typed an invalid input for the file's case type.\n" + "The valid input options are only 's' for case-sensitive and 'd' for case-indifferent.\n" + "The mandatory format is: ispart new mnozina <case-type> <elements-per-row> <file-name-without-extension>\n" + FOR_MORE_INFO_MESSAGE;
 
     public static String genericIOExceptionMessageFallback(String message){
         return "Error: An abnormal IOException has happened with the message of: " + message + "\n" + FOR_MORE_INFO_MESSAGE;

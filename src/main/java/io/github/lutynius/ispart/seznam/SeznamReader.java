@@ -91,25 +91,17 @@ public class SeznamReader {
         return element;
     }
 
-    public static ArrayList<String> getArrayList(String path){
-        try {
-            checkIfValidFile(path);
-
-            List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
-            ArrayList<String> elements = new ArrayList<>();
-            for (int row = 3; row < lines.size(); row++){
-                String line = lines.get(row);
-                int dot = line.indexOf(". ");
-                String element = line.substring(dot + 2);
-                elements.add(element);
-                //.strip();
-            }
-            return elements;
+    public static ArrayList<String> getArrayList(String path) throws IOException {
+        List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
+        ArrayList<String> elements = new ArrayList<>();
+        for (int row = 3; row < lines.size(); row++){
+            String line = lines.get(row);
+            int dot = line.indexOf(". ");
+            String element = line.substring(dot + 2);
+            elements.add(element);
+            //.strip();
         }
-        catch (IOException ioe) {
-            System.out.println("Error: " + ioe.getMessage());
-        }
-        return null;
+        return elements;
     }
 
     public static boolean contains(String name, String target) throws IOException{

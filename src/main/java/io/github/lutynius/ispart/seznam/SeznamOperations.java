@@ -155,10 +155,17 @@ public class SeznamOperations
 
     public static void printArrayList(String name){
         try {
+            SeznamReader.checkIfValidFile(name);
             System.out.println(SeznamReader.getArrayList(name));
         }
         catch (IllegalStateException ise) {
-            throw new RuntimeException("Error: " + ise.getMessage());
+            System.out.println("Error: " + ise.getMessage());
+        }
+        catch (NoSuchFileException nsfe){
+            System.out.println(Texts.noSuchFileMessage(name));
+        }
+        catch (IOException ioe){
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
         }
     }
 

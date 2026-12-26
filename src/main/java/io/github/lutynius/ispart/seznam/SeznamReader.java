@@ -53,7 +53,9 @@ public class SeznamReader {
         checkIfValidFile(path);
 
         List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
-
+        if (lines.size() < 4){
+            throw new IllegalStateException("You cannot get the last element in an empty .seznam file");
+        }
         String line = lines.getLast();
         int dot = line.indexOf(". ");
         String element = line.substring(dot + 2);
@@ -64,6 +66,9 @@ public class SeznamReader {
         checkIfValidFile(path);
 
         List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
+        if (lines.size() < 4){
+            throw new IllegalStateException("You cannot get the first element in an empty .seznam file");
+        }
         String line = lines.get(3);
         int dot = line.indexOf(". ");
         String element = line.substring(dot + 2);

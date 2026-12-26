@@ -138,7 +138,7 @@ public class MnozinaOperations
             System.out.println("Error: " + nfe.getMessage());
         }
         catch (NoSuchFileException nsfe){
-            System.out.println(Texts.noSuchFileMessage(name));;
+            System.out.println(Texts.noSuchFileMessage(name + ".mnozina"));
         }
         catch (IOException ioe){
             System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
@@ -159,7 +159,7 @@ public class MnozinaOperations
             System.out.println("Error: " + nfe.getMessage());
         }
         catch (NoSuchFileException nsfe){
-            System.out.println(Texts.noSuchFileMessage(name));;
+            System.out.println(Texts.noSuchFileMessage(name + ".mnozina"));
         }
         catch (IOException ioe){
             System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));

@@ -98,6 +98,9 @@ public class SeznamOperations
             SeznamReader.checkIfValidFile(name);
             System.out.println(SeznamReader.getFirstElement(name));
         }
+        catch (IndexOutOfBoundsException ioobe){
+            System.out.println("Error: " + ioobe);
+        }
         catch (IllegalStateException | IllegalArgumentException ise){
             System.out.println("Error: " + ise.getMessage());
         }
@@ -113,6 +116,9 @@ public class SeznamOperations
         try {
             SeznamReader.checkIfValidFile(name);
             System.out.println(SeznamReader.getLastElement(name));
+        }
+        catch (IndexOutOfBoundsException ioobe){
+            System.out.println("idk crashed");
         }
         catch (IllegalStateException | IllegalArgumentException ise){
             System.out.println("Error: " + ise.getMessage());
@@ -130,6 +136,9 @@ public class SeznamOperations
             SeznamReader.checkIfValidFile(name);
             System.out.println(SeznamReader.getElement(name, Integer.parseInt(ordinal)));
         }
+        catch (IndexOutOfBoundsException ioobe){
+            System.out.println("idk crashed");
+        }
         catch (NumberFormatException nfe){
             System.out.println("Error: Ordinal must be an integer above 0.");
         }
@@ -145,13 +154,19 @@ public class SeznamOperations
     }
 
     public static void printArrayList(String name){
-        System.out.println(SeznamReader.getArrayList(name));
+        try {
+            System.out.println(SeznamReader.getArrayList(name));
+        }
+        catch (IllegalStateException ise) {
+            throw new RuntimeException("Error: " + ise.getMessage());
+        }
     }
 
     public static void contains(String name, String element){
         String path = name.substring(0, name.length() - 7);
 
         try {
+            SeznamReader.checkIfValidFile(path);
             SeznamReader.checkIfValidFile(path);
             System.out.println(SeznamReader.contains(path, element));
         }

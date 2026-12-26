@@ -18,6 +18,9 @@ public class Main
             else if (getArg(args, 1).equals("mnozina")){
                 newMnozina(args);
             }
+            else {
+                System.out.println(Texts.WRONG_FILETYPE_ERROR_MESSAGE);
+            }
         }
         else if (getArg(args, 0).equals("getlist")){
             String name = getArg(args, 1);
@@ -134,7 +137,9 @@ public class Main
                 String title = getArg(args, 4);
                 SeznamOperations.buildFile(name, title);
             }
-            SeznamOperations.buildFile(name, name);
+            else {
+                SeznamOperations.buildFile(name, name);
+            }
         }
     }
 
@@ -152,6 +157,9 @@ public class Main
                 // 5,6, that's how it is!
                 // came up with that myself yoooo!
                 MnozinaOperations.buildFile(name, title, getArg(args, 4), elementsPerRow);
+            }
+            else {
+                System.out.println(Texts.CASE_TYPE_BASH_INPUT_IS_INVALID_ERROR_MESSAGE);
             }
         }
         else if (getArg(args, 2).equals("s")){
@@ -174,7 +182,9 @@ public class Main
                         String title = getArg(args, 6);
                         MnozinaOperations.buildFile(name, title, getArg(args, 2), elementsPerRow);
                     }
-                    MnozinaOperations.buildFile(name, name, getArg(args, 2), elementsPerRow);
+                    else {
+                        MnozinaOperations.buildFile(name, name, getArg(args, 2), elementsPerRow);
+                    }
                 }
             }
         }
@@ -198,9 +208,14 @@ public class Main
                         String title = getArg(args, 6);
                         MnozinaOperations.buildFile(name, title, getArg(args, 2), elementsPerRow);
                     }
-                    MnozinaOperations.buildFile(name, name, getArg(args, 2), elementsPerRow);
+                    else {
+                        MnozinaOperations.buildFile(name, name, getArg(args, 2), elementsPerRow);
+                    }
                 }
             }
+        }
+        else {
+            System.out.println(Texts.CASE_TYPE_BASH_INPUT_IS_INVALID_ERROR_MESSAGE);
         }
     }
 
@@ -213,6 +228,9 @@ public class Main
             }
             else if (nameWithSuffix.endsWith(".mnozina")){
                 MnozinaOperations.addElement(nameWithSuffix, element);
+            }
+            else {
+                System.out.println(Texts.WRONG_FILETYPE_ERROR_MESSAGE);
             }
         }
         else {

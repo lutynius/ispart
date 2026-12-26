@@ -17,7 +17,7 @@ public class MnozinaReader
             throw new IllegalStateException("Invalid file state. Missing either header, title, type, elements-per-row, or a separator.");
         }
         if (!(lines.get(0).equals("@ MNOZINA"))) {
-            throw new IllegalStateException("Missing a valid header. Must be '@ SEZNAM'.");
+            throw new IllegalStateException("Missing a valid header. Must be '@ MNOZINA'.");
         }
         if (!(lines.get(1).startsWith("# "))) {
             throw new IllegalStateException("Missing a valid title. Must start with '# '.");

@@ -146,7 +146,19 @@ public class MnozinaOperations
     }
 
     public static void printHashSet(String name){
-        System.out.println(MnozinaReader.getHashSet(name));
+        try {
+            MnozinaReader.checkIfValidFile(name);
+            System.out.println(MnozinaReader.getHashSet(name));
+        }
+        catch (IllegalStateException ise) {
+            System.out.println("Error: " + ise.getMessage());
+        }
+        catch (NoSuchFileException nsfe){
+            System.out.println(Texts.noSuchFileMessage(name));
+        }
+        catch (IOException ioe){
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
+        }
     }
 
     public static void contains(String name, String target){

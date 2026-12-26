@@ -91,25 +91,17 @@ public class MnozinaReader
         return Integer.parseInt(elementsPerRow);
     }
 
-    public static HashSet<String> getHashSet(String path){
-        try {
-            checkIfValidFile(path);
+    public static HashSet<String> getHashSet(String path) throws IOException {
+        HashSet<String> hashSet = new HashSet<>();
+        List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
 
-            HashSet<String> hashSet = new HashSet<>();
-            List<String> lines = Files.readAllLines(Path.of(path + ".mnozina"));
-
-            for (int row = 5; row < lines.size(); row++){
-                String[] elementsInRow = lines.get(row).split(";");
-                for (String element : elementsInRow){
-                    hashSet.add(element);
-                }
+        for (int row = 5; row < lines.size(); row++){
+            String[] elementsInRow = lines.get(row).split(";");
+            for (String element : elementsInRow){
+                hashSet.add(element);
             }
-            return hashSet;
         }
-        catch (IOException ioe) {
-            System.out.println("ERROR: " + ioe.getMessage());
-        }
-        return null;
+        return hashSet;
     }
 
     public static int getSize(String path) throws IOException {

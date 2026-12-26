@@ -25,9 +25,11 @@ public class SeznamOperations
     }
 
     public static void printFileParameters(String name){
+        String path = name.substring(0, name.length() - 7);
+
         try {
-            SeznamReader.checkIfValidFile(name);
-            List<String> parameters = SeznamReader.getFileParameters(name);
+            SeznamReader.checkIfValidFile(path);
+            List<String> parameters = SeznamReader.getFileParameters(path);
             System.out.println("Title: " + parameters.get(1));
             System.out.println("Amount of elements: " + parameters.get(2));
         }
@@ -35,7 +37,7 @@ public class SeznamOperations
             System.out.println("Error: " + ise.getMessage());
         }
         catch (NoSuchFileException nsfe){
-            System.out.println(Texts.noSuchFileMessage(name + ".seznam"));
+            System.out.println(Texts.noSuchFileMessage(name));
         }
         catch (IOException ioe){
             System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));

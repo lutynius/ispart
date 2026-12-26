@@ -51,10 +51,10 @@ public class Main
         else if (getArg(args, 0).equals("pars")){
             String name = getArg(args, 1);
             if (name.endsWith(".seznam")){
-                SeznamOperations.printFileParameters(name.substring(0, name.length() - 7));
+                SeznamOperations.printFileParameters(name);
             }
             else if (name.endsWith(".mnozina")){
-                MnozinaOperations.printFileParameters(name.substring(0, name.length() - 8));
+                MnozinaOperations.printFileParameters(name);
             }
             else {
                 System.out.println(Texts.WRONG_FILETYPE_ERROR_MESSAGE);

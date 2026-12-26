@@ -24,8 +24,6 @@ public class SeznamReader {
     }
 
     public static List<String> getFileParameters(String path) throws IOException {
-        checkIfValidFile(path);
-
         List<String> lines = Files.readAllLines(Path.of(path + ".seznam"));
 
         String title = lines.get(1).substring(2);

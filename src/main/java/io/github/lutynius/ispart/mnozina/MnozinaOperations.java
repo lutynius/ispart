@@ -43,9 +43,11 @@ public class MnozinaOperations
     }
 
     public static void printFileParameters(String name){
+        String path = name.substring(0, name.length() - 8);
+
         try {
-            MnozinaReader.checkIfValidFile(name);
-            List<String> parameters = MnozinaReader.getFileParameters(name);
+            MnozinaReader.checkIfValidFile(path);
+            List<String> parameters = MnozinaReader.getFileParameters(path);
             System.out.println("Title: " + parameters.get(1));
             System.out.println("Case type: " + parameters.get(2));
             System.out.println("Elements per row: " + parameters.get(3));
@@ -55,7 +57,7 @@ public class MnozinaOperations
             System.out.println("Error: " + ise.getMessage());
         }
         catch (NoSuchFileException nsfe){
-            System.out.println(Texts.noSuchFileMessage(name + ".mnozina"));
+            System.out.println(Texts.noSuchFileMessage(name));
         }
         catch (IOException ioe){
             System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));

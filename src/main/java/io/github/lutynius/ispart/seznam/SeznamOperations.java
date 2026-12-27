@@ -4,6 +4,7 @@ import io.github.lutynius.ispart.storage.Texts;
 
 import java.io.IOException;
 import java.nio.file.FileAlreadyExistsException;
+import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.List;
@@ -227,6 +228,42 @@ public class SeznamOperations
             path = toSeznamPath(name);
             SeznamReader.checkIfValidFile(path);
             SeznamReader.listOut(path);
+        }
+        catch (IllegalStateException | IllegalArgumentException ise){
+            System.out.println("Error: " + ise.getMessage());
+        }
+        catch (NoSuchFileException nsfe) {
+            System.out.println(Texts.noSuchFileMessage(String.valueOf(path)));
+        }
+        catch (IOException ioe) {
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
+        }
+    }
+
+    public static void removeLastElement(String name){
+        Path path = null;
+        try {
+            path = toSeznamPath(name);
+            SeznamReader.checkIfValidFile(path);
+            SeznamWriter.removeLastElement(path);
+        }
+        catch (IllegalStateException | IllegalArgumentException ise){
+            System.out.println("Error: " + ise.getMessage());
+        }
+        catch (NoSuchFileException nsfe) {
+            System.out.println(Texts.noSuchFileMessage(String.valueOf(path)));
+        }
+        catch (IOException ioe) {
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
+        }
+    }
+
+    public static void removeFirstElement(String name){
+        Path path = null;
+        try {
+            path = toSeznamPath(name);
+            SeznamReader.checkIfValidFile(path);
+            SeznamWriter.removeFirstElement(path);
         }
         catch (IllegalStateException | IllegalArgumentException ise){
             System.out.println("Error: " + ise.getMessage());

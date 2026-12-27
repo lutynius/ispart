@@ -2,6 +2,7 @@ package io.github.lutynius.ispart.seznam;
 
 import java.io.IOException;
 import java.nio.file.*;
+import java.util.List;
 
 public class SeznamWriter
 {
@@ -23,5 +24,33 @@ public class SeznamWriter
 
     public static void writeElement(Path path, String element) throws IOException {
         Files.writeString(path, (SeznamReader.getSize(path) + 1) + ". " + element + "\n", StandardOpenOption.APPEND);
+    }
+
+    public static void removeLastElement(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
+        if (lines.size() <= 3){
+            throw new IllegalArgumentException("You cannot remove the 'last' element inside an empty .seznam file.");
+        }
+        lines.remove(lines.getLast());
+        Files.write(path, lines);
+    }
+
+    public static void removeFirstElement(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
+        if (lines.size() <= 3){
+            throw new IllegalArgumentException("You cannot remove the 'first' element inside an empty .seznam file.");
+        }
+        lines.remove(lines.get(3));
+        for (int i = 0; i < lines.size() - 3; i++){
+            String line = lines.get(3);
+            lines.remove(line);
+            int dotIndex = line.indexOf(". ");
+            String number = line.substring(0, dotIndex);
+            int ordinal = Integer.parseInt(number) - 1;
+            String number2 = String.valueOf(ordinal);
+            line = line.replace(number, number2);
+            lines.add(line);
+        }
+        Files.write(path, lines);
     }
 }

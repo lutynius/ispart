@@ -104,6 +104,20 @@ public class Main
                 System.out.println(Texts.WRONG_FILETYPE_ERROR_MESSAGE);
             }
         }
+        else if (getArg(args, 0).equals("remove")){
+            if (getArg(args, 1).equals("last")){
+                if (getArg(args, 2).equals("from")){
+                    String file = getArg(args, 3);
+                    SeznamOperations.removeLastElement(file);
+                }
+            }
+            else if (getArg(args, 1).equals("first")){
+                if (getArg(args, 2).equals("from")){
+                    String file = getArg(args, 3);
+                    SeznamOperations.removeFirstElement(file);
+                }
+            }
+        }
         else {
             String name = getArg(args, 0);
             if (getArg(args, 1).equals("contains")){

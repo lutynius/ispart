@@ -26,4 +26,4 @@ ispart help
 
 It should print a long help message with all the commands and how to use them
 
-This is your confirmation that u successfully installed Ispart on your device
+This is your confirmation that you successfully installed Ispart on your device

@@ -117,6 +117,11 @@ public class Main
                     SeznamOperations.removeFirstElement(file);
                 }
             }
+            else {
+                if (getArg(args, 2).equals("from")){
+                    SeznamOperations.removeElement(getArg(args, 3), getArg(args, 1));
+                }
+            }
         }
         else {
             String name = getArg(args, 0);

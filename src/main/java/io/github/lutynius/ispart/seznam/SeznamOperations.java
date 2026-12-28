@@ -265,6 +265,31 @@ public class SeznamOperations
             SeznamReader.checkIfValidFile(path);
             SeznamWriter.removeFirstElement(path);
         }
+        catch (IndexOutOfBoundsException ioobe){
+            System.out.println("Error: ");
+        }
+        catch (IllegalStateException | IllegalArgumentException ise){
+            System.out.println("Error: " + ise.getMessage());
+        }
+        catch (NoSuchFileException nsfe) {
+            System.out.println(Texts.noSuchFileMessage(String.valueOf(path)));
+        }
+        catch (IOException ioe) {
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
+        }
+    }
+
+    public static void removeElement(String name, String number){
+        Path path = null;
+        try {
+            path = toSeznamPath(name);
+            SeznamReader.checkIfValidFile(path);
+            int ordinal = Integer.parseInt(number);
+            SeznamWriter.removeElement(path, ordinal);
+        }
+        catch (NumberFormatException nfe){
+            System.out.println("Error: You entered a non-integer (" + number + "), when you should have entered a positive integer.");
+        }
         catch (IllegalStateException | IllegalArgumentException ise){
             System.out.println("Error: " + ise.getMessage());
         }

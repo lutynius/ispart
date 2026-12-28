@@ -53,4 +53,23 @@ public class SeznamWriter
         }
         Files.write(path, lines);
     }
+
+    public static void removeElement(Path path, int ordinal) throws IOException {
+        int index = ordinal + 2;
+        List<String> lines = Files.readAllLines(path);
+        if (lines.size() <= index){
+            throw new IllegalArgumentException("You cannot remove the X element because it doesn't exist.");
+        }
+        lines.remove(lines.get(index));
+        for (int i = index; i < lines.size(); i++){
+            String line = lines.get(index);
+            lines.remove(index);
+            int dotIndex = line.indexOf(". ");
+            int number = Integer.parseInt(line.substring(0, dotIndex));
+            int number2 = number - 1;
+            line = line.replace(String.valueOf(number), String.valueOf(number2));
+            lines.add(line);
+        }
+        Files.write(path, lines);
+    }
 }

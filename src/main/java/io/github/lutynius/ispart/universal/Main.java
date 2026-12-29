@@ -153,6 +153,12 @@ public class Main
                 }
             }
         }
+        else if (getArg(args, 0).equals("loop")){
+            String fileName = getArg(args, 1);
+            if (fileName.endsWith(".seznam")){
+                Loop.startSeznam(fileName);
+            }
+        }
         else {
             String name = getArg(args, 0);
             if (getArg(args, 1).equals("contains")){

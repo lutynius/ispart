@@ -10,4 +10,4 @@ It was made to store unique version names consistently
 
 ### Changelog: [CHANGELOG.md](CHANGELOG.md)
 
-### Why I created Ispart in the first place: [backstory.md](docs/backstory.md)
+### Why I created Ispart: [backstory.md](docs/backstory.md)

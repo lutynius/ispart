@@ -2,6 +2,7 @@ package io.github.lutynius.ispart.universal;
 
 import io.github.lutynius.ispart.seznam.SeznamOperations;
 import io.github.lutynius.ispart.seznam.SeznamReader;
+import io.github.lutynius.ispart.storage.Texts;
 
 import java.io.IOException;
 import java.nio.file.NoSuchFileException;
@@ -67,7 +68,8 @@ public class Loop
                     }; break;
 
                     default :
-                        System.out.println("bruh");
+                        System.out.println("Error: Invalid command.");
+                        System.out.println(Texts.FOR_MORE_INFO_MESSAGE);
                 }
             }
         }

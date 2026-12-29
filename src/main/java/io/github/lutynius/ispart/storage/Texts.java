@@ -1,6 +1,7 @@
 package io.github.lutynius.ispart.storage;
 
 public class Texts {
+
     public static final String BUNCH_OF_DASHES = "-------------------------------------------------------";
     public static final String FILE_CANNOT_BE_BLANK = "File name cannot be blank or null.";
     public static final String FOR_MORE_INFO_MESSAGE = "For more info, type '--help', 'help', '-h' or 'h'";
@@ -59,6 +60,14 @@ public class Texts {
                 Modification Options:
             
                     add <element> to <file-name-with-extension>             Adds an element to the end of the file.
+            
+                    remove <ordinal> from <seznam-file-without-extension>           Removes the element of the ordinal you put in. Works only on .seznam files.
+                    remove first from <seznam-file-without-extension>               Removes the first element. Works only on .seznam files.
+                    remove last from <seznam-file-without-extension>                Removes the last element. Works only on .seznam files.
+            
+                    change <ordinal> to <newElement> in <seznam-file-without-extension>           Changes the element of the ordinal you put in. Works only on .seznam files.
+                    change first to <newElement> in <seznam-file-without-extension>               Changes the first element. Works only on .seznam files.
+                    change last to <newElement> in <seznam-file-without-extension>                Changes the last element. Works only on .seznam files.
             
             """;
 }

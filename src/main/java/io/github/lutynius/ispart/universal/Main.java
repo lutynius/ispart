@@ -123,6 +123,36 @@ public class Main
                 }
             }
         }
+        else if (getArg(args, 0).equals("change")){
+            if (getArg(args, 1).equals("first")){
+                if (getArg(args, 2).equals("to")){
+                    String newElement = getArg(args, 3);
+                    if (getArg(args, 4).equals("in")){
+                        String file = getArg(args, 5);
+                        SeznamOperations.changeFirstElement(file, newElement);
+                    }
+                }
+            }
+            else if (getArg(args, 1).equals("last")){
+                if (getArg(args, 2).equals("to")){
+                    String newElement = getArg(args, 3);
+                    if (getArg(args, 4).equals("in")){
+                        String file = getArg(args, 5);
+                        SeznamOperations.changeLastElement(file, newElement);
+                    }
+                }
+            }
+            else {
+                String number = getArg(args, 1);
+                if (getArg(args, 2).equals("to")){
+                    String newElement = getArg(args, 3);
+                    if (getArg(args, 4).equals("in")){
+                        String file = getArg(args, 5);
+                        SeznamOperations.changeElement(file, number, newElement);
+                    }
+                }
+            }
+        }
         else {
             String name = getArg(args, 0);
             if (getArg(args, 1).equals("contains")){

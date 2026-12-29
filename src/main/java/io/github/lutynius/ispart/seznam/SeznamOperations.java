@@ -300,4 +300,68 @@ public class SeznamOperations
             System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
         }
     }
+
+    public static void changeFirstElement(String name, String newElement){
+        Path path = null;
+        try {
+            path = toSeznamPath(name);
+            SeznamReader.checkIfValidFile(path);
+            SeznamWriter.changeFirstElement(path, newElement);
+        }
+        catch (IndexOutOfBoundsException ioobe){
+            System.out.println("Error: ");
+        }
+        catch (IllegalStateException | IllegalArgumentException ise){
+            System.out.println("Error: " + ise.getMessage());
+        }
+        catch (NoSuchFileException nsfe) {
+            System.out.println(Texts.noSuchFileMessage(String.valueOf(path)));
+        }
+        catch (IOException ioe) {
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
+        }
+    }
+
+    public static void changeLastElement(String name, String newElement){
+        Path path = null;
+        try {
+            path = toSeznamPath(name);
+            SeznamReader.checkIfValidFile(path);
+            SeznamWriter.changeLastElement(path, newElement);
+        }
+        catch (IndexOutOfBoundsException ioobe){
+            System.out.println("Error: ");
+        }
+        catch (IllegalStateException | IllegalArgumentException ise){
+            System.out.println("Error: " + ise.getMessage());
+        }
+        catch (NoSuchFileException nsfe) {
+            System.out.println(Texts.noSuchFileMessage(String.valueOf(path)));
+        }
+        catch (IOException ioe) {
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
+        }
+    }
+
+    public static void changeElement(String name, String number, String newElement){
+        Path path = null;
+        try {
+            path = toSeznamPath(name);
+            SeznamReader.checkIfValidFile(path);
+            int ordinal = Integer.parseInt(number);
+            SeznamWriter.changeElement(path, ordinal, newElement);
+        }
+        catch (IndexOutOfBoundsException ioobe){
+            System.out.println("Error: ");
+        }
+        catch (IllegalStateException | IllegalArgumentException ise){
+            System.out.println("Error: " + ise.getMessage());
+        }
+        catch (NoSuchFileException nsfe) {
+            System.out.println(Texts.noSuchFileMessage(String.valueOf(path)));
+        }
+        catch (IOException ioe) {
+            System.out.println(Texts.genericIOExceptionMessageFallback(ioe.getMessage()));
+        }
+    }
 }

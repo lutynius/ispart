@@ -72,4 +72,34 @@ public class SeznamWriter
         }
         Files.write(path, lines);
     }
+
+    public static void changeFirstElement(Path path, String newElement) throws IOException {
+        List<String> lines = Files.readAllLines(path);
+        String line = lines.get(3);
+        int dotIndex = line.indexOf(". ");
+        String oldElement = line.substring(dotIndex + 2);
+        line = line.replace(oldElement, newElement);
+        lines.set(3, line);
+        Files.write(path, lines);
+    }
+
+    public static void changeLastElement(Path path, String newElement) throws IOException {
+        List<String> lines = Files.readAllLines(path);
+        String line = lines.getLast();
+        int dotIndex = line.indexOf(". ");
+        String oldElement = line.substring(dotIndex + 2);
+        line = line.replace(oldElement, newElement);
+        lines.set(lines.size() - 1, line);
+        Files.write(path, lines);
+    }
+
+    public static void changeElement(Path path, int ordinal, String newElement) throws IOException {
+        List<String> lines = Files.readAllLines(path);
+        String line = lines.get(ordinal + 2);
+        int dotIndex = line.indexOf(". ");
+        String oldElement = line.substring(dotIndex + 2);
+        line = line.replace(oldElement, newElement);
+        lines.set(ordinal + 2, line);
+        Files.write(path, lines);
+    }
 }

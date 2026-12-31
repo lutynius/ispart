@@ -1,12 +1,19 @@
 package io.github.lutynius.ispart.universal;
 
 import io.github.lutynius.ispart.mnozina.MnozinaOperations;
+import io.github.lutynius.ispart.objectory.SeznamData;
 import io.github.lutynius.ispart.seznam.SeznamOperations;
+import io.github.lutynius.ispart.seznam.SeznamReader;
+import io.github.lutynius.ispart.seznam.SeznamWriter;
 import io.github.lutynius.ispart.storage.Texts;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.ArrayList;
 
 public class Main
 {
-    static void main(String[] args){
+    static void main(String[] args) throws IOException {
 
         if (getArg(args, 0).equals("--help") || getArg(args, 0).equals("-h") || getArg(args, 0).equals("help") || getArg(args, 0).equals("h")){
             System.out.println(Texts.HELP);
@@ -180,11 +187,11 @@ public class Main
         }
     }
 
-    static void newSeznam(String[] args) {
+    static void newSeznam(String[] args) throws IOException {
         if (getArg(args, 2).equals("--title")){
             String title = getArg(args, 3);
             String name = getArg(args, 4);
-            SeznamOperations.buildFile(name, title);
+            SeznamWriter.write(SeznamData.constructBrandNew(name, title));
         }
         else {
             String name = getArg(args, 2);

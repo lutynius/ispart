@@ -1,7 +1,10 @@
 package io.github.lutynius.ispart.seznam;
 
+import io.github.lutynius.ispart.objectory.SeznamData;
+
 import java.io.IOException;
 import java.nio.file.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class SeznamWriter
@@ -101,5 +104,18 @@ public class SeznamWriter
         line = line.replace(oldElement, newElement);
         lines.set(ordinal + 2, line);
         Files.write(path, lines);
+    }
+
+    public static void write(SeznamData data) throws IOException {
+        System.out.println("Path at rite: " + data.getPath());
+        Files.writeString(data.getPath(), "@ SEZNAM\n");
+        Files.writeString(data.getPath(), "# " + data.getTitle() + "\n", StandardOpenOption.APPEND);
+        Files.writeString(data.getPath(), ">>\n", StandardOpenOption.APPEND);
+
+        ArrayList<String> list = data.getList();
+
+        for (int i = 0; i < list.size(); i++){
+            Files.writeString(data.getPath(), i + 1 + ". " + list.get(i), StandardOpenOption.APPEND);
+        }
     }
 }

@@ -1,5 +1,7 @@
 package io.github.lutynius.ispart.seznam;
 
+import io.github.lutynius.ispart.objectory.SeznamData;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -126,5 +128,21 @@ public class SeznamReader {
             String line = lines.get(row);
             System.out.println(line);
         }
+    }
+
+    public static SeznamData readFile(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
+
+        String title = lines.get(1).substring(2);
+        ArrayList<String> elements = new ArrayList<>();
+
+        for (int row = 3; row < lines.size(); row++){
+            String line = lines.get(row);
+            int dot = line.indexOf(". ");
+            String element = line.substring(dot + 2);
+            elements.add(element);
+            //.strip();
+        }
+        return new SeznamData(path, title, elements);
     }
 }

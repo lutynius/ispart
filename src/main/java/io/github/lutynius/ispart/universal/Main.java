@@ -70,7 +70,8 @@ public class Main
         else if (getArg(args, 0).equals("size")){
             String name = getArg(args, 1);
             if (name.endsWith(".seznam")){
-                SeznamOperations.printSize(name);
+                Path path = PathResolver.toPath(name);
+                System.out.println(SeznamReader.readFile(path).getList().size());
             }
             else if (name.endsWith(".mnozina")){
                 MnozinaOperations.printSize(name);

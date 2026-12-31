@@ -107,15 +107,20 @@ public class SeznamWriter
     }
 
     public static void write(SeznamData data) throws IOException {
+        Path temporaryFile = Path.of(data.getPath().toString() + ".tmp");
+
         System.out.println("Path at rite: " + data.getPath());
-        Files.writeString(data.getPath(), "@ SEZNAM\n");
-        Files.writeString(data.getPath(), "# " + data.getTitle() + "\n", StandardOpenOption.APPEND);
-        Files.writeString(data.getPath(), ">>\n", StandardOpenOption.APPEND);
+        Files.writeString(temporaryFile, "@ SEZNAM\n");
+        Files.writeString(temporaryFile, "# " + data.getTitle() + "\n", StandardOpenOption.APPEND);
+        Files.writeString(temporaryFile, ">>\n", StandardOpenOption.APPEND);
 
         ArrayList<String> list = data.getList();
 
         for (int i = 0; i < list.size(); i++){
-            Files.writeString(data.getPath(), i + 1 + ". " + list.get(i), StandardOpenOption.APPEND);
+            Files.writeString(temporaryFile, i + 1 + ". " + list.get(i), StandardOpenOption.APPEND);
         }
+
+        Files.write(data.getPath(), Files.readAllLines(temporaryFile));
+        Files.deleteIfExists(temporaryFile);
     }
 }

@@ -14,6 +14,6 @@ Later on, I decided I want ALL of my future projects to have unique update names
 
 And so, I created Ispart! Along with an additional ordered list file, which is also great to use for simple, well, ordered lists.
 
-
+The name "Ispart" comes from 2 words "Is part?", because it is a program about storing elements.
 
 

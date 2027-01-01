@@ -11,6 +11,9 @@ public class Main
                 case "new" : {
                     if (args[1].equals("seznam")) {Commands.newSeznam(args);}
                 }; break;
+                case "pars" : Commands.parameters(Args.get(args, 1)); break;
+                case "title" : Commands.title(Args.get(args, 1)); break;
+                case "size" : Commands.size(Args.get(args, 1)); break;
                 case "add" : Commands.add(args); break;
             }
         }

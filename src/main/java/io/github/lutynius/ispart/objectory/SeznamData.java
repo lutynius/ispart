@@ -16,7 +16,6 @@ public class SeznamData
     }
 
     public SeznamData(Path path, String title, ArrayList<String> list){
-        System.out.println("path at constr: " + path);
         this.path = path;
         this.title = title;
         this.list = list;

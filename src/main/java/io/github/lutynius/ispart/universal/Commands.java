@@ -12,15 +12,15 @@ import java.io.IOException;
 public class Commands
 {
     public static void newSeznam(String[] args) throws IOException {
-        if (getArg(args, 2).equals("--title")){
-            String title = getArg(args, 3);
-            String name = getArg(args, 4);
+        if (Args.get(args, 2).equals("--title")){
+            String title = Args.get(args, 3);
+            String name = Args.get(args, 4);
             SeznamWriter.write(SeznamData.constructBrandNew(name, title));
         }
         else {
-            String name = getArg(args, 2);
-            if (getArg(args, 3).equals("--title")){
-                String title = getArg(args, 4);
+            String name = Args.get(args, 2);
+            if (Args.get(args, 3).equals("--title")){
+                String title = Args.get(args, 4);
                 SeznamOperations.buildFile(name, title);
             }
             else {
@@ -30,18 +30,16 @@ public class Commands
     }
 
     static void add(String[] args) throws IOException {
-        String element = getArg(args, 1);
-        if (getArg(args, 2).equals("to")){
-            String nameWithSuffix = getArg(args, 3);
-            if (nameWithSuffix.endsWith(".seznam")){
-                SeznamData data = SeznamReader.readFile(PathResolver.toPath(nameWithSuffix));
-                System.out.println("Eles pre: " + data.getList() + " | " + data.getList().size());
+        String element = Args.get(args, 1);
+        if (Args.get(args, 2).equals("to")){
+            String name = Args.get(args, 3);
+            if (name.endsWith(".seznam")){
+                SeznamData data = SeznamReader.readFile(PathResolver.toPath(name));
                 data.getList().add(element);
-                System.out.println("Eles post: " + data.getList() + " | " + data.getList().size());
                 SeznamWriter.write(data);
             }
-            else if (nameWithSuffix.endsWith(".mnozina")){
-                MnozinaOperations.addElement(nameWithSuffix, element);
+            else if (name.endsWith(".mnozina")){
+                MnozinaOperations.addElement(name, element);
             }
             else {
                 System.out.println(Texts.WRONG_FILETYPE_ERROR_MESSAGE);
@@ -52,10 +50,18 @@ public class Commands
         }
     }
 
-    private static String getArg(String[] args, int index) {
-        if (args == null || index < 0 || index >= args.length) {
-            return "";
-        }
-        return args[index];
+    public static void parameters(String name) throws IOException {
+        SeznamData data = SeznamReader.readFile(PathResolver.toPath(name));
+        System.out.println("File name: " + data.getPath());
+        System.out.println("Title: " + data.getTitle());
+        System.out.println("Size: " + data.getList().size());
+    }
+
+    public static void title(String name) throws IOException {
+        System.out.println(SeznamReader.readFile(PathResolver.toPath(name)).getTitle());
+    }
+
+    public static void size(String name) throws IOException {
+        System.out.println(SeznamReader.readFile(PathResolver.toPath(name)).getList().size());
     }
 }

@@ -117,7 +117,7 @@ public class SeznamWriter
         ArrayList<String> list = data.getList();
 
         for (int i = 0; i < list.size(); i++){
-            Files.writeString(temporaryFile, i + 1 + ". " + list.get(i), StandardOpenOption.APPEND);
+            Files.writeString(temporaryFile, (i + 1) + ". " + list.get(i) + "\n", StandardOpenOption.APPEND);
         }
 
         Files.write(data.getPath(), Files.readAllLines(temporaryFile));

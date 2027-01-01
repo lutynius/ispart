@@ -282,12 +282,14 @@ public class Main
         }
     }
 
-    static void add(String[] args){
+    static void add(String[] args) throws IOException {
         String element = getArg(args, 1);
         if (getArg(args, 2).equals("to")){
             String nameWithSuffix = getArg(args, 3);
             if (nameWithSuffix.endsWith(".seznam")){
-                SeznamOperations.addElement(nameWithSuffix, element);
+                SeznamData data = SeznamReader.readFile(PathResolver.toPath(nameWithSuffix));
+                data.getList().add(element);
+                SeznamWriter.write(data);
             }
             else if (nameWithSuffix.endsWith(".mnozina")){
                 MnozinaOperations.addElement(nameWithSuffix, element);

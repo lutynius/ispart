@@ -1,6 +1,6 @@
-package io.github.lutynius.ispart.objectory;
+package io.github.lutynius.ispart.seznam;
 
-import io.github.lutynius.ispart.universal.PathResolver;
+import io.github.lutynius.ispart.objectory.PathResolver;
 
 import java.nio.file.Path;
 import java.util.ArrayList;

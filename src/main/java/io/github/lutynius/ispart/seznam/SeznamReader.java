@@ -1,7 +1,5 @@
 package io.github.lutynius.ispart.seznam;
 
-import io.github.lutynius.ispart.objectory.SeznamData;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;

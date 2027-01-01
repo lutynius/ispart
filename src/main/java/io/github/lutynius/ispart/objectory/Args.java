@@ -1,4 +1,4 @@
-package io.github.lutynius.ispart.universal;
+package io.github.lutynius.ispart.objectory;
 
 public class Args
 {

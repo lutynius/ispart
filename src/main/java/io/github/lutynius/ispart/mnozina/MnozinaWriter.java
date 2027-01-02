@@ -70,4 +70,30 @@ public class MnozinaWriter
             Files.writeString(path, element + ";", StandardOpenOption.APPEND);
         }
     }
+
+    public static void write(MnozinaData data) throws IOException {
+        int elementsPerRow = data.getElementsPerRow();
+        HashSet<String> set = data.getSet();
+
+        Path temporaryFile = Path.of(data.getPath().toString() + ".tmp");
+        Files.writeString(temporaryFile, "@ MNOZINA\n");
+        Files.writeString(temporaryFile, "# " + data.getTitle() + "\n", StandardOpenOption.APPEND);
+        Files.writeString(temporaryFile, "⬤ " + data.getType() + "\n", StandardOpenOption.APPEND);
+        Files.writeString(temporaryFile, "◯ ELEMENTS-PER-ROW=" + elementsPerRow + "\n", StandardOpenOption.APPEND);
+        Files.writeString(temporaryFile, ">>\n", StandardOpenOption.APPEND);
+
+        List<String> lines = Files.readAllLines(temporaryFile);
+        for (String element : set){
+            if (lines.getLast().split(";").length >= elementsPerRow){
+                Files.writeString(temporaryFile, "\n" + element + ";");
+            }
+            else {
+                Files.writeString(temporaryFile, element + ";");
+            }
+        }
+        lines = Files.readAllLines(temporaryFile);
+
+        Files.write(data.getPath(), lines);
+        Files.delete(temporaryFile);
+    }
 }

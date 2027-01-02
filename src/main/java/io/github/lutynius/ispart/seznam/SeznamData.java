@@ -12,7 +12,7 @@ public class SeznamData
     private final ArrayList<String> list;
 
     public static SeznamData constructBrandNew(String name, String title){
-        return new SeznamData(PathResolver.toPath(name), title, new ArrayList<>());
+        return new SeznamData(PathResolver.toSeznamPath(name), title, new ArrayList<>());
     }
 
     public SeznamData(Path path, String title, ArrayList<String> list){

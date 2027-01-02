@@ -145,4 +145,35 @@ public class MnozinaReader
             }
         }
     }
+
+    public static MnozinaData readFile(Path path) throws IOException {
+        List<String> lines = Files.readAllLines(path);
+        String title = lines.get(1).substring(2);
+        CaseType type;
+        if (lines.get(2).equals("⬤ CASENSITIVE")){
+            type = CaseType.CASENSITIVE;
+        }
+        else if (lines.get(2).equals("⬤ CASEDIFF")){
+            type = CaseType.CASEDIFF;
+        }
+        else {
+            throw new IllegalStateException("Type of " + path + " is in invalid state!");
+        }
+
+        int elementsPerRow;
+        if (lines.get(3).startsWith("◯ ELEMENTS-PER-ROW=")){
+            elementsPerRow = Integer.parseInt(lines.get(3).substring(19));
+        }
+        else {
+            throw new IllegalStateException("Elements-per-row declaration in " + path + " is in invalid state!");
+        }
+
+        HashSet<String> set = new HashSet<>();
+        for (int i = 5; i < lines.size(); i++){
+            String[] elements = lines.get(i).split(";");
+            set.addAll(List.of(elements));
+        }
+
+        return new MnozinaData(path, title, type, elementsPerRow, set);
+    }
 }

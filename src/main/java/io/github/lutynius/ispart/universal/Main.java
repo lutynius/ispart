@@ -12,8 +12,8 @@ public class Main
             String command = args[0];
             switch (command){
                 case "new" : {
-                    if (args[1].equals("seznam")) {
-                        Commands.newSeznam(args);}
+                    if (args[1].equals("seznam")) {Commands.newSeznam(args);}
+                    else if (args[1].equals("mnozina")) {Commands.newMnozina(args);}
                 }; break;
                 case "pars" : Commands.parameters(Args.get(args, 1)); break;
                 case "title" : Commands.title(Args.get(args, 1)); break;

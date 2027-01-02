@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 
@@ -82,13 +83,14 @@ public class MnozinaWriter
         Files.writeString(temporaryFile, "◯ ELEMENTS-PER-ROW=" + elementsPerRow + "\n", StandardOpenOption.APPEND);
         Files.writeString(temporaryFile, ">>\n", StandardOpenOption.APPEND);
 
-        List<String> lines = Files.readAllLines(temporaryFile);
+        List<String> lines;
         for (String element : set){
-            if (lines.getLast().split(";").length >= elementsPerRow){
-                Files.writeString(temporaryFile, "\n" + element + ";");
+            lines = Files.readAllLines(temporaryFile);
+            if (lines.getLast().split(";").length < elementsPerRow){
+                Files.writeString(temporaryFile, element + ";", StandardOpenOption.APPEND);
             }
-            else {
-                Files.writeString(temporaryFile, element + ";");
+            else if (lines.getLast().split(";").length >= elementsPerRow){
+                Files.writeString(temporaryFile, "\n" + element + ";", StandardOpenOption.APPEND);
             }
         }
         lines = Files.readAllLines(temporaryFile);

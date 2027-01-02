@@ -120,7 +120,9 @@ public class Commands
                 SeznamWriter.write(data);
             }
             else if (name.endsWith(".mnozina")){
-                MnozinaOperations.addElement(name, element);
+                MnozinaData data = MnozinaReader.readFile(PathResolver.toMnozinaPath(name));
+                data.getSet().add(element);
+                MnozinaWriter.write(data);
             }
             else {
                 System.out.println(Texts.WRONG_FILETYPE_ERROR_MESSAGE);
